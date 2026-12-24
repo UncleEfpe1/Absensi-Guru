@@ -1,29 +1,19 @@
 <!DOCTYPE html>
-<html lang="id"><head><script src="//www.google.com/jsapi"></script><script>window.parent.maeExportApis_();</script>
-
-
+<html lang="id">
+<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Sistem Absensi Wajah Pengajar — iOS 15 Edition</title>
     <meta name="theme-color" content="#F2F2F7">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
-
-    
     <script src="https://cdn.tailwindcss.com"></script>
-
-    
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-
-    
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
-
-    
     <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@3.21.0/dist/tf.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/blazeface@0.0.7/dist/blazeface.min.js"></script>
-
     <style>
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif;
@@ -38,7 +28,6 @@
             -webkit-font-smoothing: antialiased;
             overflow-x: clip;
         }
-
         .ios-glass-card {
             background: rgba(255, 255, 255, 0.68);
             backdrop-filter: blur(24px);
@@ -46,64 +35,46 @@
             border: 1px solid rgba(255, 255, 255, 0.85);
             box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
         }
-
         .ios-segmented {
             background: rgba(118, 118, 128, 0.12);
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
             border: 1px solid rgba(255, 255, 255, 0.55);
         }
-
         @keyframes scanLine {
             0% { top: 8%; opacity: 0.25; }
             50% { top: 88%; opacity: 0.9; }
             100% { top: 8%; opacity: 0.25; }
         }
-        .scan-line {
-            animation: scanLine 2.8s ease-in-out infinite;
-        }
-
-        .mirror-video {
-            transform: scaleX(-1);
-        }
-
-        button, select, input {
-            touch-action: manipulation;
-        }
-
-        ::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: rgba(0, 0, 0, 0.15);
-            border-radius: 9999px;
-        }
+        .scan-line { animation: scanLine 2.8s ease-in-out infinite; }
+        .mirror-video { transform: scaleX(-1); }
+        button, select, input { touch-action: manipulation; }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-thumb { background: rgba(0, 0, 0, 0.15); border-radius: 9999px; }
     </style>
-<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.inset-5{inset:1.25rem}.bottom-3{bottom:0.75rem}.bottom-5{bottom:1.25rem}.left-1\/2{left:50%}.left-3{left:0.75rem}.right-3{right:0.75rem}.right-3\.5{right:0.875rem}.top-1\/2{top:50%}.top-3{top:0.75rem}.z-10{z-index:10}.z-20{z-index:20}.z-30{z-index:30}.z-50{z-index:50}.-mx-2{margin-left:-0.5rem;margin-right:-0.5rem}.mx-auto{margin-left:auto;margin-right:auto}.mb-2{margin-bottom:0.5rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mb-1\.5{margin-bottom:0.375rem}.mb-2\.5{margin-bottom:0.625rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.aspect-\[4\/3\]{aspect-ratio:4/3}.h-0\.5{height:0.125rem}.h-1\.5{height:0.375rem}.h-12{height:3rem}.h-16{height:4rem}.h-2{height:0.5rem}.h-3\.5{height:0.875rem}.h-4{height:1rem}.h-6{height:1.5rem}.h-7{height:1.75rem}.h-9{height:2.25rem}.h-full{height:100%}.min-h-\[240px\]{min-height:240px}.min-h-screen{min-height:100vh}.w-1\.5{width:0.375rem}.w-12{width:3rem}.w-16{width:4rem}.w-2{width:0.5rem}.w-3\.5{width:0.875rem}.w-4{width:1rem}.w-6{width:1.5rem}.w-7{width:1.75rem}.w-9{width:2.25rem}.w-\[90\%\]{width:90%}.w-fit{width:-moz-fit-content;width:fit-content}.w-full{width:100%}.min-w-\[440px\]{min-width:440px}.min-w-\[460px\]{min-width:460px}.max-w-\[90vw\]{max-width:90vw}.max-w-xl{max-width:36rem}.max-w-xs{max-width:20rem}.max-w-sm{max-width:24rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.border-collapse{border-collapse:collapse}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-y-1\/2{--tw-translate-y:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.translate-y-4{--tw-translate-y:1rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes ping{75%, 100%{transform:scale(2);opacity:0}}.animate-ping{animation:ping 1s cubic-bezier(0, 0, 0.2, 1) infinite}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite}.cursor-pointer{cursor:pointer}.appearance-none{-webkit-appearance:none;appearance:none}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-3\.5{gap:0.875rem}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.375rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rounded-2xl{border-radius:1rem}.rounded-\[18px\]{border-radius:18px}.rounded-\[20px\]{border-radius:20px}.rounded-\[22px\]{border-radius:22px}.rounded-\[24px\]{border-radius:24px}.rounded-\[26px\]{border-radius:26px}.rounded-\[28px\]{border-radius:28px}.rounded-full{border-radius:9999px}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-r{border-right-width:1px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-\[\#FF3B30\]\/20{border-color:rgb(255 59 48 / 0.2)}.border-black\/10{border-color:rgb(0 0 0 / 0.1)}.border-black\/5{border-color:rgb(0 0 0 / 0.05)}.border-white\/25{border-color:rgb(255 255 255 / 0.25)}.border-white\/30{border-color:rgb(255 255 255 / 0.3)}.border-white\/45{border-color:rgb(255 255 255 / 0.45)}.border-white\/50{border-color:rgb(255 255 255 / 0.5)}.border-white\/70{border-color:rgb(255 255 255 / 0.7)}.border-white\/85{border-color:rgb(255 255 255 / 0.85)}.border-white\/90{border-color:rgb(255 255 255 / 0.9)}.bg-\[\#007AFF\]{--tw-bg-opacity:1;background-color:rgb(0 122 255 / var(--tw-bg-opacity, 1))}.bg-\[\#007AFF\]\/10{background-color:rgb(0 122 255 / 0.1)}.bg-\[\#1C1C1E\]{--tw-bg-opacity:1;background-color:rgb(28 28 30 / var(--tw-bg-opacity, 1))}.bg-\[\#1C1C1E\]\/85{background-color:rgb(28 28 30 / 0.85)}.bg-\[\#34C759\]\/10{background-color:rgb(52 199 89 / 0.1)}.bg-\[\#34C759\]\/90{background-color:rgb(52 199 89 / 0.9)}.bg-\[\#F2F2F7\]{--tw-bg-opacity:1;background-color:rgb(242 242 247 / var(--tw-bg-opacity, 1))}.bg-\[\#FF3B30\]\/10{background-color:rgb(255 59 48 / 0.1)}.bg-amber-400{--tw-bg-opacity:1;background-color:rgb(251 191 36 / var(--tw-bg-opacity, 1))}.bg-black\/35{background-color:rgb(0 0 0 / 0.35)}.bg-black\/40{background-color:rgb(0 0 0 / 0.4)}.bg-black\/45{background-color:rgb(0 0 0 / 0.45)}.bg-black\/5{background-color:rgb(0 0 0 / 0.05)}.bg-white\/65{background-color:rgb(255 255 255 / 0.65)}.bg-white\/75{background-color:rgb(255 255 255 / 0.75)}.bg-white\/80{background-color:rgb(255 255 255 / 0.8)}.bg-white\/95{background-color:rgb(255 255 255 / 0.95)}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(209 250 229 / var(--tw-bg-opacity, 1))}.bg-indigo-100{--tw-bg-opacity:1;background-color:rgb(224 231 255 / var(--tw-bg-opacity, 1))}.bg-rose-100{--tw-bg-opacity:1;background-color:rgb(255 228 230 / var(--tw-bg-opacity, 1))}.bg-\[\#FF3B30\]{--tw-bg-opacity:1;background-color:rgb(255 59 48 / var(--tw-bg-opacity, 1))}.bg-white\/15{background-color:rgb(255 255 255 / 0.15)}.bg-gradient-to-b{background-image:linear-gradient(to bottom, var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-\[\#007AFF\]{--tw-gradient-from:#007AFF var(--tw-gradient-from-position);--tw-gradient-to:rgb(0 122 255 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-\[\#34C759\]{--tw-gradient-from:#34C759 var(--tw-gradient-from-position);--tw-gradient-to:rgb(52 199 89 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-\[\#FF3B30\]{--tw-gradient-from:#FF3B30 var(--tw-gradient-from-position);--tw-gradient-to:rgb(255 59 48 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-transparent{--tw-gradient-from:transparent var(--tw-gradient-from-position);--tw-gradient-to:rgb(0 0 0 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-\[\#34C759\]{--tw-gradient-to:rgb(52 199 89 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #34C759 var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-\[\#0062CC\]{--tw-gradient-to:#0062CC var(--tw-gradient-to-position)}.to-\[\#28A745\]{--tw-gradient-to:#28A745 var(--tw-gradient-to-position)}.to-\[\#E02E24\]{--tw-gradient-to:#E02E24 var(--tw-gradient-to-position)}.to-transparent{--tw-gradient-to:transparent var(--tw-gradient-to-position)}.object-cover{object-fit:cover}.p-1{padding:0.25rem}.p-2\.5{padding:0.625rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-1{padding-left:0.25rem;padding-right:0.25rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-20{padding-bottom:5rem}.pr-10{padding-right:2.5rem}.pt-3{padding-top:0.75rem}.text-left{text-align:left}.text-center{text-align:center}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[13px\]{font-size:13px}.text-\[17px\]{font-size:17px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-\[0\.4em\]{letter-spacing:0.4em}.tracking-tight{letter-spacing:-0.025em}.tracking-wider{letter-spacing:0.05em}.text-\[\#007AFF\]{--tw-text-opacity:1;color:rgb(0 122 255 / var(--tw-text-opacity, 1))}.text-\[\#1C1C1E\]{--tw-text-opacity:1;color:rgb(28 28 30 / var(--tw-text-opacity, 1))}.text-\[\#34C759\]{--tw-text-opacity:1;color:rgb(52 199 89 / var(--tw-text-opacity, 1))}.text-\[\#5856D6\]{--tw-text-opacity:1;color:rgb(88 86 214 / var(--tw-text-opacity, 1))}.text-\[\#636366\]{--tw-text-opacity:1;color:rgb(99 99 102 / var(--tw-text-opacity, 1))}.text-\[\#8E8E93\]{--tw-text-opacity:1;color:rgb(142 142 147 / var(--tw-text-opacity, 1))}.text-\[\#FF3B30\]{--tw-text-opacity:1;color:rgb(255 59 48 / var(--tw-text-opacity, 1))}.text-\[\#FF9500\]{--tw-text-opacity:1;color:rgb(255 149 0 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6 / var(--tw-text-opacity, 1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105 / var(--tw-text-opacity, 1))}.text-indigo-600{--tw-text-opacity:1;color:rgb(79 70 229 / var(--tw-text-opacity, 1))}.text-rose-600{--tw-text-opacity:1;color:rgb(225 29 72 / var(--tw-text-opacity, 1))}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36 / var(--tw-text-opacity, 1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.placeholder-\[\#AEAEB2\]::placeholder{--tw-placeholder-opacity:1;color:rgb(174 174 178 / var(--tw-placeholder-opacity, 1))}.opacity-0{opacity:0}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-\[0_0_12px_\#34C759\]{--tw-shadow:0 0 12px #34C759;--tw-shadow-colored:0 0 12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-\[\#007AFF\]\/25{--tw-shadow-color:rgb(0 122 255 / 0.25);--tw-shadow:var(--tw-shadow-colored)}.shadow-\[\#34C759\]\/25{--tw-shadow-color:rgb(52 199 89 / 0.25);--tw-shadow:var(--tw-shadow-colored)}.shadow-\[\#FF3B30\]\/25{--tw-shadow-color:rgb(255 59 48 / 0.25);--tw-shadow:var(--tw-shadow-colored)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-xl{--tw-backdrop-blur:blur(24px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-200{transition-duration:200ms}.duration-300{transition-duration:300ms}.hover\:bg-\[\#FF3B30\]\/15:hover{background-color:rgb(255 59 48 / 0.15)}.hover\:bg-black\/5:hover{background-color:rgb(0 0 0 / 0.05)}.hover\:bg-black\/60:hover{background-color:rgb(0 0 0 / 0.6)}.hover\:bg-white:hover{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.hover\:bg-white\/40:hover{background-color:rgb(255 255 255 / 0.4)}.hover\:bg-\[\#0062CC\]:hover{--tw-bg-opacity:1;background-color:rgb(0 98 204 / var(--tw-bg-opacity, 1))}.hover\:bg-white\/25:hover{background-color:rgb(255 255 255 / 0.25)}.hover\:text-\[\#1C1C1E\]:hover{--tw-text-opacity:1;color:rgb(28 28 30 / var(--tw-text-opacity, 1))}.hover\:brightness-105:hover{--tw-brightness:brightness(1.05);filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus\:ring-\[\#007AFF\]\/40:focus{--tw-ring-color:rgb(0 122 255 / 0.4)}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.active\:scale-\[0\.98\]:active{--tw-scale-x:0.98;--tw-scale-y:0.98;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.active\:scale-\[0\.99\]:active{--tw-scale-x:0.99;--tw-scale-y:0.99;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.disabled\:cursor-not-allowed:disabled{cursor:not-allowed}.disabled\:opacity-45:disabled{opacity:0.45}@media (min-width: 640px){.sm\:inset-8{inset:2rem}.sm\:mb-2{margin-bottom:0.5rem}.sm\:mb-3{margin-bottom:0.75rem}.sm\:h-8{height:2rem}.sm\:w-8{width:2rem}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:gap-3{gap:0.75rem}.sm\:p-5{padding:1.25rem}.sm\:p-6{padding:1.5rem}.sm\:px-3{padding-left:0.75rem;padding-right:0.75rem}.sm\:px-4{padding-left:1rem;padding-right:1rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}.sm\:text-xs{font-size:0.75rem;line-height:1rem}}</style></head>
+</head>
 <body class="min-h-screen py-5 px-3 sm:px-6 pb-20">
-
     <div class="max-w-xl mx-auto space-y-5">
-
-        
         <header class="ios-glass-card rounded-[26px] p-2.5 sticky top-3 z-30">
             <nav class="ios-segmented grid grid-cols-3 gap-1 p-1 rounded-[18px]" role="tablist">
-                <button id="tab-scan" type="button" role="tab" aria-selected="true" onclick="switchTab('scan')" class="tab-btn flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 bg-white/80 backdrop-blur-md text-[#1C1C1E] shadow-sm border border-white/70">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="scan-face" aria-hidden="true" class="lucide lucide-scan-face w-4 h-4 shrink-0"><path d="M3 7V5a2 2 0 0 1 2-2h2"></path><path d="M17 3h2a2 2 0 0 1 2 2v2"></path><path d="M21 17v2a2 2 0 0 1-2 2h-2"></path><path d="M7 21H5a2 2 0 0 1-2-2v-2"></path><path d="M8 14s1.5 2 4 2 4-2 4-2"></path><path d="M9 9h.01"></path><path d="M15 9h.01"></path></svg>
+                <button id="tab-scan" type="button" role="tab" aria-selected="true" onclick="switchTab('scan')"
+                    class="tab-btn flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 bg-white/80 backdrop-blur-md text-[#1C1C1E] shadow-sm border border-white/70">
+                    <i data-lucide="scan-face" class="w-4 h-4 shrink-0"></i>
                     <span class="truncate">Scan</span>
                 </button>
-                <button id="tab-teachers" type="button" role="tab" aria-selected="false" onclick="switchTab('teachers')" class="tab-btn flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl text-xs sm:text-sm font-medium transition-all duration-200 text-[#636366] hover:text-[#1C1C1E]">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="lock" aria-hidden="true" class="lucide lucide-lock w-3.5 h-3.5 shrink-0"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                <button id="tab-teachers" type="button" role="tab" aria-selected="false" onclick="switchTab('teachers')"
+                    class="tab-btn flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl text-xs sm:text-sm font-medium transition-all duration-200 text-[#636366] hover:text-[#1C1C1E]">
+                    <i data-lucide="lock" class="w-3.5 h-3.5 shrink-0"></i>
                     <span class="truncate">Guru</span>
                 </button>
-                <button id="tab-recap" type="button" role="tab" aria-selected="false" onclick="switchTab('recap')" class="tab-btn flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl text-xs sm:text-sm font-medium transition-all duration-200 text-[#636366] hover:text-[#1C1C1E]">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="clipboard-list" aria-hidden="true" class="lucide lucide-clipboard-list w-4 h-4 shrink-0"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"></rect><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><path d="M12 11h4"></path><path d="M12 16h4"></path><path d="M8 11h.01"></path><path d="M8 16h.01"></path></svg>
+                <button id="tab-recap" type="button" role="tab" aria-selected="false" onclick="switchTab('recap')"
+                    class="tab-btn flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl text-xs sm:text-sm font-medium transition-all duration-200 text-[#636366] hover:text-[#1C1C1E]">
+                    <i data-lucide="clipboard-list" class="w-4 h-4 shrink-0"></i>
                     <span class="truncate">Rekap</span>
                 </button>
             </nav>
         </header>
 
-        
         <section id="view-scan" class="space-y-5">
             <div class="ios-glass-card rounded-[28px] p-5 sm:p-6 space-y-5">
                 <div class="flex items-start justify-between gap-2.5 sm:gap-3">
@@ -112,64 +83,54 @@
                         <p class="text-xs sm:text-sm text-[#636366] mt-0.5 leading-snug">Posisikan wajah di dalam area kamera untuk mencatat kehadiran.</p>
                     </div>
                     <div class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-white/75 border border-white/90 shadow-sm shrink-0">
-                        <span id="ai-status-dot" class="w-2 h-2 rounded-full bg-[#FF3B30]"></span>
-                        <span id="ai-status-text" class="text-[11px] font-semibold text-[#1C1C1E] leading-tight">Kamera Nonaktif</span>
+                        <span id="ai-status-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                        <span id="ai-status-text" class="text-[11px] font-semibold text-[#1C1C1E] leading-tight">Memuat AI...</span>
                     </div>
                 </div>
 
                 <div id="camera-container" class="relative w-full aspect-[4/3] min-h-[240px] bg-[#1C1C1E] rounded-[22px] overflow-hidden shadow-inner border border-white/50">
-                    <video id="videoElement" autoplay="" muted="" playsinline="" webkit-playsinline="" class="w-full h-full object-cover mirror-video"></video>
+                    <video id="videoElement" autoplay muted playsinline webkit-playsinline class="w-full h-full object-cover mirror-video"></video>
                     <canvas id="overlayCanvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
-
-                    <button id="btn-switch-camera" type="button" onclick="toggleFacingMode()" aria-label="Ganti kamera depan atau belakang" title="Ganti Kamera" class="hidden absolute top-3 right-3 z-20 w-9 h-9 rounded-full bg-black/45 hover:bg-black/60 backdrop-blur-md border border-white/25 text-white flex items-center justify-center transition-all active:scale-95">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="switch-camera" aria-hidden="true" class="lucide lucide-switch-camera w-4 h-4"><path d="M11 19H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5"></path><path d="M13 5h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-5"></path><circle cx="12" cy="12" r="3"></circle><path d="m18 22-3-3 3-3"></path><path d="m6 2 3 3-3 3"></path></svg>
+                    <button id="btn-switch-camera" type="button" onclick="toggleFacingMode()" aria-label="Ganti kamera depan atau belakang" title="Ganti Kamera"
+                        class="hidden absolute top-3 right-3 z-20 w-9 h-9 rounded-full bg-black/45 hover:bg-black/60 backdrop-blur-md border border-white/25 text-white flex items-center justify-center transition-all active:scale-95">
+                        <i data-lucide="switch-camera" class="w-4 h-4"></i>
                     </button>
-
                     <div class="absolute inset-5 sm:inset-8 border-2 border-dashed border-white/45 rounded-[20px] pointer-events-none">
                         <div class="scan-line absolute left-3 right-3 h-0.5 bg-gradient-to-r from-transparent via-[#34C759] to-transparent shadow-[0_0_12px_#34C759]"></div>
                     </div>
-
                     <div id="verified-banner" role="status" class="hidden absolute bottom-3 left-1/2 -translate-x-1/2 w-[90%] max-w-xs bg-[#34C759]/90 backdrop-blur-md text-white text-center text-xs font-semibold px-4 py-2 rounded-2xl shadow-lg border border-white/30">
                         Wajah terverifikasi! Silakan klik tombol absen.
                     </div>
-
                     <div id="camera-message" class="absolute inset-0 bg-[#1C1C1E]/85 backdrop-blur-md text-white flex flex-col items-center justify-center p-3.5 sm:p-5 text-center z-10 overflow-y-auto">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="camera-off" aria-hidden="true" class="lucide lucide-camera-off w-7 h-7 sm:w-8 sm:h-8 mb-1.5 sm:mb-2 text-amber-400 shrink-0"><path d="M14.564 14.558a3 3 0 1 1-4.122-4.121"></path><path d="m2 2 20 20"></path><path d="M20 20H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 .819-.175"></path><path d="M9.695 4.024A2 2 0 0 1 10.004 4h3.993a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v7.344"></path></svg>
-                    <p class="text-xs sm:text-sm font-medium leading-tight">Izin kamera ditolak oleh peramban.</p>
-                    <p class="text-[11px] text-slate-300 mt-1 mb-2.5 sm:mb-3 max-w-sm leading-snug">Kode: <b>NotAllowedError</b>. Pada Chrome Android/Desktop, ketuk ikon gembok di bilah alamat lalu ubah izin Kamera menjadi Izinkan (Allow).</p>
-                    <div class="flex flex-wrap items-center justify-center gap-2">
-                        <button type="button" onclick="initCameraAndAI()" class="px-3 sm:px-3.5 py-1.5 bg-white/15 hover:bg-white/25 border border-white/25 rounded-xl text-[11px] sm:text-xs font-semibold transition-colors">Coba Aktifkan Lagi</button>
-                        <button type="button" onclick="downloadSelfHtml()" class="px-3 sm:px-3.5 py-1.5 bg-[#007AFF] hover:bg-[#0062CC] rounded-xl text-[11px] sm:text-xs font-semibold text-white transition-colors shadow-sm">Unduh &amp; Buka di Browser</button>
+                        <i data-lucide="camera" class="w-7 h-7 sm:w-8 sm:h-8 mb-2 text-[#007AFF] animate-pulse"></i>
+                        <p class="text-xs sm:text-sm font-medium">Mengaktifkan kamera &amp; model AI...</p>
                     </div>
-                </div>
                 </div>
 
                 <div class="space-y-1.5">
                     <label for="teacher-select" class="block text-xs font-semibold text-[#636366] px-1">Pilih Nama Guru / Pengajar</label>
                     <div class="relative">
-                        <select id="teacher-select" class="w-full appearance-none bg-white/75 backdrop-blur-md border border-black/10 rounded-2xl px-3.5 sm:px-4 py-3.5 pr-10 text-[13px] sm:text-sm font-medium text-[#1C1C1E] focus:outline-none focus:ring-2 focus:ring-[#007AFF]/40 shadow-sm transition-all truncate"><option value="1">Drs. Ahmad Hidayat, M.Pd. — (Matematika)</option><option value="2">Siti Nurhaliza, S.Pd. — (Bahasa Indonesia)</option><option value="3">Rizky Pratama, S.Kom. — (Informatika / TIK)</option><option value="4">Dewi Lestari, M.Si. — (Fisika &amp; IPA)</option></select>
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-down" aria-hidden="true" class="lucide lucide-chevron-down w-4 h-4 text-[#8E8E93] absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"><path d="m6 9 6 6 6-6"></path></svg>
+                        <select id="teacher-select" class="w-full appearance-none bg-white/75 backdrop-blur-md border border-black/10 rounded-2xl px-3.5 sm:px-4 py-3.5 pr-10 text-[13px] sm:text-sm font-medium text-[#1C1C1E] focus:outline-none focus:ring-2 focus:ring-[#007AFF]/40 shadow-sm transition-all truncate">
+                            <option value="">Memuat daftar pengajar...</option>
+                        </select>
+                        <i data-lucide="chevron-down" class="w-4 h-4 text-[#8E8E93] absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
                     </div>
                 </div>
 
                 <div class="grid grid-cols-2 gap-3">
-                    <button id="btn-masuk" type="button" onclick="recordAttendance('Masuk')" disabled="" class="flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl text-sm font-semibold text-white bg-gradient-to-b from-[#34C759] to-[#28A745] shadow-md shadow-[#34C759]/25 hover:brightness-105 active:scale-[0.98] disabled:opacity-45 disabled:cursor-not-allowed transition-all">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="log-in" aria-hidden="true" class="lucide lucide-log-in w-4 h-4"><path d="m10 17 5-5-5-5"></path><path d="M15 12H3"></path><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path></svg>
-                        <span>Absen Masuk</span>
+                    <button id="btn-masuk" type="button" onclick="recordAttendance('Masuk')" disabled class="flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl text-sm font-semibold text-white bg-gradient-to-b from-[#34C759] to-[#28A745] shadow-md shadow-[#34C759]/25 hover:brightness-105 active:scale-[0.98] disabled:opacity-45 disabled:cursor-not-allowed transition-all">
+                        <i data-lucide="log-in" class="w-4 h-4"></i><span>Absen Masuk</span>
                     </button>
-                    <button id="btn-pulang" type="button" onclick="recordAttendance('Pulang')" disabled="" class="flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl text-sm font-semibold text-white bg-gradient-to-b from-[#FF3B30] to-[#E02E24] shadow-md shadow-[#FF3B30]/25 hover:brightness-105 active:scale-[0.98] disabled:opacity-45 disabled:cursor-not-allowed transition-all">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="log-out" aria-hidden="true" class="lucide lucide-log-out w-4 h-4"><path d="m16 17 5-5-5-5"></path><path d="M21 12H9"></path><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path></svg>
-                        <span>Absen Pulang</span>
+                    <button id="btn-pulang" type="button" onclick="recordAttendance('Pulang')" disabled class="flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl text-sm font-semibold text-white bg-gradient-to-b from-[#FF3B30] to-[#E02E24] shadow-md shadow-[#FF3B30]/25 hover:brightness-105 active:scale-[0.98] disabled:opacity-45 disabled:cursor-not-allowed transition-all">
+                        <i data-lucide="log-out" class="w-4 h-4"></i><span>Absen Pulang</span>
                     </button>
                 </div>
 
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3 border-t border-black/5 text-xs">
-                    <div class="font-medium text-[#8E8E93]">
-                        Status Wajah: <span id="detection-status" class="font-bold text-[#FF3B30]">Tidak Terdeteksi</span>
-                    </div>
+                    <div class="font-medium text-[#8E8E93]">Status Wajah: <span id="detection-status" class="font-semibold text-[#FF3B30]">Tidak Terdeteksi</span></div>
                     <div id="db-status-indicator" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/65 border border-white/85 text-[11px] font-semibold text-[#636366] shadow-sm w-fit">
-                        <span id="db-status-dot" class="w-2 h-2 rounded-full bg-[#007AFF] animate-pulse"></span>
-                        <span id="db-status-text">Memuat Data...</span>
+                        <span id="db-status-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+                        <span id="db-status-text">Menghubungkan...</span>
                     </div>
                 </div>
             </div>
@@ -177,7 +138,7 @@
             <div class="grid grid-cols-3 gap-3">
                 <div class="ios-glass-card rounded-[22px] p-4 text-center">
                     <div class="text-[11px] font-semibold text-[#636366]">Total Guru</div>
-                    <div id="stat-total" class="text-2xl font-extrabold text-[#1C1C1E] mt-1">4</div>
+                    <div id="stat-total" class="text-2xl font-extrabold text-[#1C1C1E] mt-1">0</div>
                 </div>
                 <div class="ios-glass-card rounded-[22px] p-4 text-center">
                     <div class="text-[11px] font-semibold text-[#34C759]">Hadir Hari Ini</div>
@@ -193,15 +154,15 @@
                 <div class="flex items-center justify-between">
                     <h2 class="text-base font-bold text-[#1C1C1E]">Log Kehadiran Hari Ini</h2>
                     <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#007AFF] bg-[#007AFF]/10 px-2.5 py-1 rounded-full">
-                        <span class="w-1.5 h-1.5 rounded-full bg-[#007AFF] animate-ping"></span>
-                        Real-time
+                        <span class="w-1.5 h-1.5 rounded-full bg-[#007AFF] animate-ping"></span>Real-time
                     </span>
                 </div>
-                <div id="today-logs-list" class="space-y-2.5"><div class="text-center py-6 text-xs text-[#8E8E93]">Belum ada aktivitas absensi hari ini.</div></div>
+                <div id="today-logs-list" class="space-y-2.5">
+                    <div class="text-center py-6 text-xs text-[#8E8E93]">Belum ada aktivitas absensi hari ini.</div>
+                </div>
             </div>
         </section>
 
-        
         <section id="view-teachers" class="hidden space-y-5">
             <div class="ios-glass-card rounded-[28px] p-5 sm:p-6 space-y-5">
                 <div class="flex items-center justify-between gap-2">
@@ -210,42 +171,33 @@
                         <p class="text-xs text-[#636366] mt-0.5">Daftarkan data pengajar dan ambil sampel foto wajah.</p>
                     </div>
                     <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-[#34C759] bg-[#34C759]/10 px-2.5 py-1 rounded-full shrink-0">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="shield-check" aria-hidden="true" class="lucide lucide-shield-check w-3.5 h-3.5"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg>
-                        Admin
+                        <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>Admin
                     </span>
                 </div>
-
                 <form id="register-form" onsubmit="registerTeacher(event)" class="space-y-4">
                     <div class="space-y-1.5">
                         <label for="reg-nip" class="block text-xs font-semibold text-[#636366] px-1">NIP / ID Pengajar</label>
-                        <input type="text" id="reg-nip" required="" placeholder="Contoh: 198504122010011002" class="w-full bg-white/75 border border-black/10 rounded-2xl px-4 py-3 text-sm text-[#1C1C1E] placeholder-[#AEAEB2] focus:outline-none focus:ring-2 focus:ring-[#007AFF]/40">
+                        <input type="text" id="reg-nip" required placeholder="Contoh: 198504122010011002" class="w-full bg-white/75 border border-black/10 rounded-2xl px-4 py-3 text-sm text-[#1C1C1E] placeholder-[#AEAEB2] focus:outline-none focus:ring-2 focus:ring-[#007AFF]/40">
                     </div>
-
                     <div class="space-y-1.5">
                         <label for="reg-name" class="block text-xs font-semibold text-[#636366] px-1">Nama Lengkap &amp; Gelar</label>
-                        <input type="text" id="reg-name" required="" placeholder="Contoh: Budi Santoso, S.Pd., M.Pd." class="w-full bg-white/75 border border-black/10 rounded-2xl px-4 py-3 text-sm text-[#1C1C1E] placeholder-[#AEAEB2] focus:outline-none focus:ring-2 focus:ring-[#007AFF]/40">
+                        <input type="text" id="reg-name" required placeholder="Contoh: Budi Santoso, S.Pd., M.Pd." class="w-full bg-white/75 border border-black/10 rounded-2xl px-4 py-3 text-sm text-[#1C1C1E] placeholder-[#AEAEB2] focus:outline-none focus:ring-2 focus:ring-[#007AFF]/40">
                     </div>
-
                     <div class="space-y-1.5">
                         <label for="reg-subject" class="block text-xs font-semibold text-[#636366] px-1">Mata Pelajaran / Bidang</label>
-                        <input type="text" id="reg-subject" required="" placeholder="Contoh: Matematika / Ilmu Komputer" class="w-full bg-white/75 border border-black/10 rounded-2xl px-4 py-3 text-sm text-[#1C1C1E] placeholder-[#AEAEB2] focus:outline-none focus:ring-2 focus:ring-[#007AFF]/40">
+                        <input type="text" id="reg-subject" required placeholder="Contoh: Matematika / Ilmu Komputer" class="w-full bg-white/75 border border-black/10 rounded-2xl px-4 py-3 text-sm text-[#1C1C1E] placeholder-[#AEAEB2] focus:outline-none focus:ring-2 focus:ring-[#007AFF]/40">
                     </div>
-
                     <div class="space-y-2">
                         <span class="block text-xs font-semibold text-[#636366] px-1">Foto Referensi Wajah</span>
                         <div class="flex items-center gap-3.5">
-                            <div id="photo-preview-box" class="w-16 h-16 rounded-2xl bg-black/5 border border-black/10 flex items-center justify-center text-xs font-semibold text-[#8E8E93] overflow-hidden shrink-0">
-                                Foto
-                            </div>
+                            <div id="photo-preview-box" class="w-16 h-16 rounded-2xl bg-black/5 border border-black/10 flex items-center justify-center text-xs font-semibold text-[#8E8E93] overflow-hidden shrink-0">Foto</div>
                             <div class="flex-1 space-y-2">
                                 <div class="flex flex-wrap gap-2">
                                     <button type="button" onclick="captureRegPhotoFromCamera()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/80 hover:bg-white border border-black/10 text-xs font-semibold text-[#1C1C1E] shadow-sm transition-all">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="camera" aria-hidden="true" class="lucide lucide-camera w-3.5 h-3.5 text-[#007AFF]"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z"></path><circle cx="12" cy="13" r="3"></circle></svg>
-                                        Ambil dari Kamera
+                                        <i data-lucide="camera" class="w-3.5 h-3.5 text-[#007AFF]"></i>Ambil dari Kamera
                                     </button>
                                     <label class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/80 hover:bg-white border border-black/10 text-xs font-semibold text-[#1C1C1E] shadow-sm cursor-pointer transition-all">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="upload" aria-hidden="true" class="lucide lucide-upload w-3.5 h-3.5 text-[#5856D6]"><path d="M12 3v12"></path><path d="m17 8-5-5-5 5"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path></svg>
-                                        Upload / Kamera HP
+                                        <i data-lucide="upload" class="w-3.5 h-3.5 text-[#5856D6]"></i>Upload / Kamera HP
                                         <input type="file" id="reg-photo-file" accept="image/*" capture="user" class="hidden" onchange="handleRegPhotoUpload(event)">
                                     </label>
                                 </div>
@@ -253,13 +205,9 @@
                             </div>
                         </div>
                     </div>
-
-                    <button type="submit" class="w-full py-3.5 px-5 rounded-2xl text-sm font-semibold text-white bg-gradient-to-b from-[#007AFF] to-[#0062CC] shadow-md shadow-[#007AFF]/25 hover:brightness-105 active:scale-[0.99] transition-all">
-                        Simpan Data Pengajar
-                    </button>
+                    <button type="submit" class="w-full py-3.5 px-5 rounded-2xl text-sm font-semibold text-white bg-gradient-to-b from-[#007AFF] to-[#0062CC] shadow-md shadow-[#007AFF]/25 hover:brightness-105 active:scale-[0.99] transition-all">Simpan Data Pengajar</button>
                 </form>
             </div>
-
             <div class="ios-glass-card rounded-[28px] p-5 sm:p-6 space-y-4">
                 <div>
                     <h2 class="text-base font-bold text-[#1C1C1E]">Daftar Guru &amp; Pengajar</h2>
@@ -267,103 +215,33 @@
                 </div>
                 <div class="overflow-x-auto -mx-2 px-2">
                     <table class="w-full text-left border-collapse min-w-[440px]">
-                        <thead>
-                            <tr class="border-b border-black/10 text-[10px] font-bold uppercase tracking-wider text-[#8E8E93]">
-                                <th class="py-2.5 px-2">Pengajar</th>
-                                <th class="py-2.5 px-2">NIP</th>
-                                <th class="py-2.5 px-2">Mata Pelajaran</th>
-                            </tr>
-                        </thead>
-                        <tbody id="teacher-table-body">
-                <tr class="border-b border-black/5 hover:bg-white/40 transition-colors">
-                    <td class="py-3 px-2">
-                        <div class="flex items-center gap-2.5">
-                            <div class="w-9 h-9 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center text-xs font-bold shrink-0">AH</div>
-                            <span class="font-semibold text-xs text-[#1C1C1E]">Drs. Ahmad Hidayat, M.Pd.</span>
-                        </div>
-                    </td>
-                    <td class="py-3 px-2 text-xs text-[#636366] font-mono">198205152008011004</td>
-                    <td class="py-3 px-2"><span class="inline-block px-2.5 py-1 rounded-full text-[10px] font-semibold bg-[#007AFF]/10 text-[#007AFF]">Matematika</span></td>
-                </tr>
-            
-                <tr class="border-b border-black/5 hover:bg-white/40 transition-colors">
-                    <td class="py-3 px-2">
-                        <div class="flex items-center gap-2.5">
-                            <div class="w-9 h-9 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-xs font-bold shrink-0">SN</div>
-                            <span class="font-semibold text-xs text-[#1C1C1E]">Siti Nurhaliza, S.Pd.</span>
-                        </div>
-                    </td>
-                    <td class="py-3 px-2 text-xs text-[#636366] font-mono">19911202014022001</td>
-                    <td class="py-3 px-2"><span class="inline-block px-2.5 py-1 rounded-full text-[10px] font-semibold bg-[#007AFF]/10 text-[#007AFF]">Bahasa Indonesia</span></td>
-                </tr>
-            
-                <tr class="border-b border-black/5 hover:bg-white/40 transition-colors">
-                    <td class="py-3 px-2">
-                        <div class="flex items-center gap-2.5">
-                            <div class="w-9 h-9 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center text-xs font-bold shrink-0">RP</div>
-                            <span class="font-semibold text-xs text-[#1C1C1E]">Rizky Pratama, S.Kom.</span>
-                        </div>
-                    </td>
-                    <td class="py-3 px-2 text-xs text-[#636366] font-mono">199203082019031007</td>
-                    <td class="py-3 px-2"><span class="inline-block px-2.5 py-1 rounded-full text-[10px] font-semibold bg-[#007AFF]/10 text-[#007AFF]">Informatika / TIK</span></td>
-                </tr>
-            
-                <tr class="border-b border-black/5 hover:bg-white/40 transition-colors">
-                    <td class="py-3 px-2">
-                        <div class="flex items-center gap-2.5">
-                            <div class="w-9 h-9 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center text-xs font-bold shrink-0">DL</div>
-                            <span class="font-semibold text-xs text-[#1C1C1E]">Dewi Lestari, M.Si.</span>
-                        </div>
-                    </td>
-                    <td class="py-3 px-2 text-xs text-[#636366] font-mono">198707142011012009</td>
-                    <td class="py-3 px-2"><span class="inline-block px-2.5 py-1 rounded-full text-[10px] font-semibold bg-[#007AFF]/10 text-[#007AFF]">Fisika &amp; IPA</span></td>
-                </tr>
-            </tbody>
+                        <thead><tr class="border-b border-black/10 text-[10px] font-bold uppercase tracking-wider text-[#8E8E93]"><th class="py-2.5 px-2">Pengajar</th><th class="py-2.5 px-2">NIP</th><th class="py-2.5 px-2">Mata Pelajaran</th></tr></thead>
+                        <tbody id="teacher-table-body"><tr><td colspan="3" class="py-6 text-center text-xs text-[#8E8E93]">Memuat data...</td></tr></tbody>
                     </table>
                 </div>
             </div>
         </section>
 
-        
         <section id="view-recap" class="hidden space-y-5">
             <div class="ios-glass-card rounded-[28px] p-5 sm:p-6 space-y-5">
                 <div>
                     <h2 class="text-lg font-bold text-[#1C1C1E]">Rekapitulasi Kehadiran Guru</h2>
                     <p class="text-xs text-[#636366] mt-0.5">Riwayat absensi masuk, pulang, dan bukti tangkapan wajah.</p>
                 </div>
-
                 <div class="flex flex-wrap items-center gap-2.5">
-                    <button type="button" onclick="exportCSV()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs font-semibold text-white bg-gradient-to-b from-[#34C759] to-[#28A745] shadow-sm hover:brightness-105 active:scale-[0.98] transition-all">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="download" aria-hidden="true" class="lucide lucide-download w-4 h-4"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg>
-                        Export CSV
-                    </button>
-                    <button type="button" onclick="openResetModal()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs font-semibold text-[#FF3B30] bg-[#FF3B30]/10 hover:bg-[#FF3B30]/15 border border-[#FF3B30]/20 active:scale-[0.98] transition-all">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="trash-2" aria-hidden="true" class="lucide lucide-trash-2 w-4 h-4"><path d="M10 11v6"></path><path d="M14 11v6"></path><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path><path d="M3 6h18"></path><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
-                        Reset Riwayat (PIN)
-                    </button>
+                    <button type="button" onclick="exportCSV()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs font-semibold text-white bg-gradient-to-b from-[#34C759] to-[#28A745] shadow-sm hover:brightness-105 active:scale-[0.98] transition-all"><i data-lucide="download" class="w-4 h-4"></i>Export CSV</button>
+                    <button type="button" onclick="openResetModal()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs font-semibold text-[#FF3B30] bg-[#FF3B30]/10 hover:bg-[#FF3B30]/15 border border-[#FF3B30]/20 active:scale-[0.98] transition-all"><i data-lucide="trash-2" class="w-4 h-4"></i>Reset Riwayat (PIN)</button>
                 </div>
-
                 <div class="overflow-x-auto -mx-2 px-2">
                     <table class="w-full text-left border-collapse min-w-[460px]">
-                        <thead>
-                            <tr class="border-b border-black/10 text-[10px] font-bold uppercase tracking-wider text-[#8E8E93]">
-                                <th class="py-2.5 px-2">Bukti Foto</th>
-                                <th class="py-2.5 px-2">Tanggal &amp; Waktu</th>
-                                <th class="py-2.5 px-2">Nama Pengajar</th>
-                                <th class="py-2.5 px-2">Tipe</th>
-                            </tr>
-                        </thead>
-                        <tbody id="recap-table-body">
-                            <tr><td colspan="4" class="py-8 text-center text-xs text-[#8E8E93]">Belum ada riwayat absensi.</td></tr>
-                        </tbody>
+                        <thead><tr class="border-b border-black/10 text-[10px] font-bold uppercase tracking-wider text-[#8E8E93]"><th class="py-2.5 px-2">Bukti Foto</th><th class="py-2.5 px-2">Tanggal &amp; Waktu</th><th class="py-2.5 px-2">Nama Pengajar</th><th class="py-2.5 px-2">Tipe</th></tr></thead>
+                        <tbody id="recap-table-body"><tr><td colspan="4" class="py-8 text-center text-xs text-[#8E8E93]">Belum ada riwayat absensi.</td></tr></tbody>
                     </table>
                 </div>
             </div>
         </section>
-
     </div>
 
-    
     <div id="reset-modal" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-50 bg-black/35 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-white/95 backdrop-blur-xl rounded-[24px] max-w-xs w-full shadow-2xl overflow-hidden text-center">
             <div class="p-6 space-y-1.5">
@@ -377,13 +255,10 @@
         </div>
     </div>
 
-    
     <div id="pin-modal" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-white/95 backdrop-blur-xl rounded-[24px] max-w-xs w-full shadow-2xl overflow-hidden text-center">
             <div class="p-6 space-y-3">
-                <div class="w-12 h-12 mx-auto rounded-2xl bg-[#007AFF]/10 text-[#007AFF] flex items-center justify-center">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="lock" aria-hidden="true" class="lucide lucide-lock w-6 h-6"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
-                </div>
+                <div class="w-12 h-12 mx-auto rounded-2xl bg-[#007AFF]/10 text-[#007AFF] flex items-center justify-center"><i data-lucide="lock" class="w-6 h-6"></i></div>
                 <div class="space-y-1">
                     <h3 class="text-base font-bold text-[#1C1C1E]">Akses Admin Terkunci</h3>
                     <p id="pin-modal-desc" class="text-xs text-[#636366] leading-relaxed">Masukkan PIN Admin untuk mengakses fitur ini.</p>
@@ -398,54 +273,21 @@
         </div>
     </div>
 
-    
     <div id="toast" role="status" aria-live="polite" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl text-xs font-semibold text-white shadow-xl backdrop-blur-xl transition-all duration-300 opacity-0 translate-y-4 text-center max-w-[90vw] pointer-events-none"></div>
 
     <script>
-        
-        
-        
-        const APPS_SCRIPT_URL = '';
+        const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxQhOvPiNrKTJ8XwDEuREBr5AWZjeaohnrfmS86LaCU3YOY8yVnpLcWsmFlyloPu3l/exec';
         const ADMIN_PIN = '123456';
 
-        function hasGoogleScriptRun() {
-            return typeof google !== 'undefined' && google.script && google.script.run;
-        }
-
-        function isServerConfigured() {
-            return hasGoogleScriptRun() || (APPS_SCRIPT_URL && APPS_SCRIPT_URL.startsWith('https://script.google.com/'));
-        }
-
-        function callGas(fnName, payload) {
-            return new Promise((resolve, reject) => {
-                const runner = google.script.run
-                    .withSuccessHandler(resolve)
-                    .withFailureHandler(reject);
-                if (payload !== undefined) runner[fnName](payload);
-                else runner[fnName]();
-            });
-        }
-
         function escapeHtml(val) {
-            return String(val ?? '')
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;')
-                .replace(/'/g, '&#39;');
+            return String(val ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
         }
-
         function getLocalDateKey(date = new Date()) {
-            const y = date.getFullYear();
-            const m = String(date.getMonth() + 1).padStart(2, '0');
-            const d = String(date.getDate()).padStart(2, '0');
-            return `${y}-${m}-${d}`;
+            return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
         }
-
         function refreshIcons() {
             if (typeof lucide !== 'undefined' && lucide.createIcons) lucide.createIcons();
         }
-
         let teachers = [];
         let logs = [];
         try {
@@ -453,111 +295,55 @@
             logs = JSON.parse(localStorage.getItem('absensi_logs')) || [];
             if (!Array.isArray(teachers)) teachers = [];
             if (!Array.isArray(logs)) logs = [];
-        } catch (e) {
-            teachers = [];
-            logs = [];
+        } catch (e) { teachers = []; logs = []; }
+
+        let capturedRegPhoto = null, faceModel = null, nativeDetector = null, detectorBackend = 'none';
+        let isFaceDetected = false, isManualMode = false, cameraActive = false, currentStream = null;
+        let currentFacingMode = 'user', activeTab = 'scan', detectionTimer = null, isInferring = false, initToken = 0;
+        let isAdminUnlocked = false, pendingPinAction = null, toastTimer = null;
+        let video = null, canvas = null, ctx = null, camContainer = null;
+
+        const DEFAULT_TEACHERS = [
+            { id: '1', nip: '198205152008011004', name: 'Drs. Ahmad Hidayat, M.Pd.', subject: 'Matematika', initials: 'AH', color: 'bg-indigo-100 text-indigo-600', photo: null },
+            { id: '2', nip: '19911202014022001', name: 'Siti Nurhaliza, S.Pd.', subject: 'Bahasa Indonesia', initials: 'SN', color: 'bg-emerald-100 text-emerald-600', photo: null },
+            { id: '3', nip: '199203082019031007', name: 'Rizky Pratama, S.Kom.', subject: 'Informatika / TIK', initials: 'RP', color: 'bg-amber-100 text-amber-600', photo: null },
+            { id: '4', nip: '198707142011012009', name: 'Dewi Lestari, M.Si.', subject: 'Fisika & IPA', initials: 'DL', color: 'bg-rose-100 text-rose-600', photo: null }
+        ];
+
+        function isServerConfigured() {
+            return APPS_SCRIPT_URL && APPS_SCRIPT_URL.startsWith('https://script.google.com/');
         }
-
-        let capturedRegPhoto = null;
-        let faceModel = null;
-        let nativeDetector = null;
-        let detectorBackend = 'none';
-        let isFaceDetected = false;
-        let isManualMode = false;
-        let cameraActive = false;
-        let currentStream = null;
-        let currentFacingMode = 'user';
-        let activeTab = 'scan';
-        let detectionTimer = null;
-        let isInferring = false;
-        let initToken = 0;
-
-        let isAdminUnlocked = false;
-        let pendingPinAction = null;
-        let toastTimer = null;
-
-        let video = null;
-        let canvas = null;
-        let ctx = null;
-        let camContainer = null;
-
         function setDbStatus(status, customText = '') {
             const dot = document.getElementById('db-status-dot');
             const text = document.getElementById('db-status-text');
             if (!dot || !text) return;
-            if (status === 'connected') {
-                dot.className = 'w-2 h-2 rounded-full bg-[#34C759]';
-                text.textContent = customText || 'Terhubung ke Google Sheets';
-            } else if (status === 'saving') {
-                dot.className = 'w-2 h-2 rounded-full bg-[#007AFF] animate-pulse';
-                text.textContent = customText || 'Menyimpan...';
-            } else if (status === 'error') {
-                dot.className = 'w-2 h-2 rounded-full bg-[#FF3B30]';
-                text.textContent = customText || 'Gagal Terhubung';
-            } else {
-                dot.className = 'w-2 h-2 rounded-full bg-amber-400';
-                text.textContent = customText || 'Mode Lokal';
-            }
+            if (status === 'connected') { dot.className = 'w-2 h-2 rounded-full bg-[#34C759]'; text.textContent = customText || 'Terhubung ke Server'; }
+            else if (status === 'saving') { dot.className = 'w-2 h-2 rounded-full bg-[#007AFF] animate-pulse'; text.textContent = customText || 'Menyimpan...'; }
+            else if (status === 'error') { dot.className = 'w-2 h-2 rounded-full bg-[#FF3B30]'; text.textContent = customText || 'Gagal Terhubung'; }
+            else { dot.className = 'w-2 h-2 rounded-full bg-amber-400'; text.textContent = customText || 'Server Belum Diatur'; }
         }
-
         function saveData() {
             try {
                 localStorage.setItem('absensi_teachers', JSON.stringify(teachers));
                 localStorage.setItem('absensi_logs', JSON.stringify(logs));
-            } catch (err) {
-                showToast('Penyimpanan perangkat penuh. Ekspor CSV lalu reset riwayat lama.', true);
-            }
+            } catch (_) { showToast('Penyimpanan perangkat penuh. Ekspor CSV lalu reset riwayat lama.', true); }
         }
-
         async function fetchDatabaseFromServer() {
-            if (!isServerConfigured()) {
-                setDbStatus('unconfigured', 'Mode Lokal');
-                if (teachers.length === 0) {
-                    teachers = [
-                        { id: '1', nip: '198205152008011004', name: 'Drs. Ahmad Hidayat, M.Pd.', subject: 'Matematika', initials: 'AH', color: 'bg-indigo-100 text-indigo-600', photo: null },
-                        { id: '2', nip: '19911202014022001', name: 'Siti Nurhaliza, S.Pd.', subject: 'Bahasa Indonesia', initials: 'SN', color: 'bg-emerald-100 text-emerald-600', photo: null },
-                        { id: '3', nip: '199203082019031007', name: 'Rizky Pratama, S.Kom.', subject: 'Informatika / TIK', initials: 'RP', color: 'bg-amber-100 text-amber-600', photo: null },
-                        { id: '4', nip: '198707142011012009', name: 'Dewi Lestari, M.Si.', subject: 'Fisika & IPA', initials: 'DL', color: 'bg-rose-100 text-rose-600', photo: null }
-                    ];
-                }
-                renderTeacherSelect();
-                renderTeacherTable();
-                updateStatsAndLogs();
-                return;
-            }
-
+            if (teachers.length === 0) teachers = DEFAULT_TEACHERS.slice();
+            renderTeacherSelect(); renderTeacherTable(); updateStatsAndLogs();
+            if (!isServerConfigured()) { setDbStatus('unconfigured', 'Server Belum Diatur'); return; }
             setDbStatus('saving', 'Memuat Data...');
             try {
-                const data = hasGoogleScriptRun()
-                    ? await callGas('apiGetAll')
-                    : await (await fetch(`${APPS_SCRIPT_URL}?action=getAll`)).json();
-
-                if (data && data.status === 'success') {
-                    if (Array.isArray(data.teachers) && data.teachers.length > 0) {
-                        teachers = data.teachers;
-                    } else if (teachers.length === 0) {
-                        teachers = [
-                            { id: '1', nip: '198205152008011004', name: 'Drs. Ahmad Hidayat, M.Pd.', subject: 'Matematika', initials: 'AH', color: 'bg-indigo-100 text-indigo-600', photo: null },
-                            { id: '2', nip: '19911202014022001', name: 'Siti Nurhaliza, S.Pd.', subject: 'Bahasa Indonesia', initials: 'SN', color: 'bg-emerald-100 text-emerald-600', photo: null },
-                            { id: '3', nip: '199203082019031007', name: 'Rizky Pratama, S.Kom.', subject: 'Informatika / TIK', initials: 'RP', color: 'bg-amber-100 text-amber-600', photo: null },
-                            { id: '4', nip: '198707142011012009', name: 'Dewi Lestari, M.Si.', subject: 'Fisika & IPA', initials: 'DL', color: 'bg-rose-100 text-rose-600', photo: null }
-                        ];
-                    }
+                const res = await fetch(`${APPS_SCRIPT_URL}?action=getAll`);
+                const data = await res.json();
+                if (data.status === 'success') {
+                    if (Array.isArray(data.teachers) && data.teachers.length > 0) teachers = data.teachers;
                     if (Array.isArray(data.logs)) logs = data.logs;
-                    saveData();
-                    renderTeacherSelect();
-                    renderTeacherTable();
-                    updateStatsAndLogs();
-                    setDbStatus('connected', 'Terhubung ke Google Sheets');
-                } else {
-                    setDbStatus('error', 'Respons Server Error');
-                }
-            } catch (err) {
-                console.warn('Gagal memuat dari server:', err);
-                setDbStatus('error', 'Gagal Terhubung');
-            }
+                    saveData(); renderTeacherSelect(); renderTeacherTable(); updateStatsAndLogs();
+                    setDbStatus('connected', 'Terhubung ke Server');
+                } else setDbStatus('error', 'Respons Server Error');
+            } catch (_) { setDbStatus('error', 'Gagal Terhubung'); }
         }
-
         function requestAdminAccess(desc, onSuccess) {
             if (isAdminUnlocked) { onSuccess(); return; }
             pendingPinAction = onSuccess;
@@ -567,27 +353,17 @@
             document.getElementById('pin-modal').classList.remove('hidden');
             setTimeout(() => document.getElementById('admin-pin-input').focus(), 80);
         }
-
-        function closePinModal() {
-            document.getElementById('pin-modal').classList.add('hidden');
-            pendingPinAction = null;
-        }
-
+        function closePinModal() { document.getElementById('pin-modal').classList.add('hidden'); pendingPinAction = null; }
         function verifyAdminPin() {
-            const input = document.getElementById('admin-pin-input').value.trim();
-            if (input === ADMIN_PIN) {
-                isAdminUnlocked = true;
-                const action = pendingPinAction;
-                closePinModal();
-                showToast('Akses Admin berhasil dibuka.');
-                if (typeof action === 'function') action();
+            if (document.getElementById('admin-pin-input').value.trim() === ADMIN_PIN) {
+                isAdminUnlocked = true; const fn = pendingPinAction; closePinModal();
+                showToast('Akses Admin berhasil dibuka.'); if (typeof fn === 'function') fn();
             } else {
                 document.getElementById('pin-error-msg').classList.remove('hidden');
                 document.getElementById('admin-pin-input').value = '';
                 document.getElementById('admin-pin-input').focus();
             }
         }
-
         function switchTab(tabName) {
             if (tabName === 'teachers' && !isAdminUnlocked) {
                 requestAdminAccess('Masukkan PIN Admin untuk mengelola & mendaftarkan data guru.', () => executeSwitchTab('teachers'));
@@ -595,7 +371,6 @@
             }
             executeSwitchTab(tabName);
         }
-
         function executeSwitchTab(tabName) {
             activeTab = tabName;
             ['scan', 'teachers', 'recap'].forEach(v => {
@@ -609,272 +384,140 @@
             if (tabName === 'teachers') renderTeacherTable();
             if (tabName === 'recap') renderRecapTable();
         }
-
         function isSecureCameraContext() {
             const h = window.location.hostname;
             return window.isSecureContext || h === 'localhost' || h === '127.0.0.1' || h === '[::1]';
         }
-
         function stopCameraStream() {
             if (detectionTimer) { clearTimeout(detectionTimer); detectionTimer = null; }
-            if (currentStream) {
-                currentStream.getTracks().forEach(t => {
-                    t.onended = null;
-                    try { t.stop(); } catch (_) {}
-                });
-                currentStream = null;
-            }
+            if (currentStream) { currentStream.getTracks().forEach(t => { t.onended = null; try { t.stop(); } catch (_) {} }); currentStream = null; }
             if (video) video.srcObject = null;
             if (canvas && ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
             cameraActive = false;
-            const switchBtn = document.getElementById('btn-switch-camera');
-            if (switchBtn) switchBtn.classList.add('hidden');
+            const sw = document.getElementById('btn-switch-camera'); if (sw) sw.classList.add('hidden');
         }
-
         function syncCanvasSize() {
             if (!camContainer || !canvas) return;
-            const rect = camContainer.getBoundingClientRect();
+            const r = camContainer.getBoundingClientRect();
             const dpr = Math.min(window.devicePixelRatio || 1, 2);
-            const w = Math.max(1, Math.round(rect.width * dpr));
-            const h = Math.max(1, Math.round(rect.height * dpr));
-            if (canvas.width !== w || canvas.height !== h) {
-                canvas.width = w;
-                canvas.height = h;
-            }
+            const w = Math.max(1, Math.round(r.width * dpr)), h = Math.max(1, Math.round(r.height * dpr));
+            if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
         }
-
         function mapVideoBoxToCanvas(x, y, width, height, videoW, videoH, cssW, cssH, mirrored) {
-            const videoAspect = videoW / videoH;
-            const containerAspect = cssW / cssH;
-            const scale = videoAspect > containerAspect ? cssH / videoH : cssW / videoW;
-            const offsetX = (cssW - videoW * scale) / 2;
-            const offsetY = (cssH - videoH * scale) / 2;
-            const scaledW = width * scale;
-            const scaledH = height * scale;
-            const rawX = x * scale + offsetX;
-            const rawY = y * scale + offsetY;
+            const scale = (videoW / videoH) > (cssW / cssH) ? cssH / videoH : cssW / videoW;
+            const rawX = x * scale + (cssW - videoW * scale) / 2;
+            const rawY = y * scale + (cssH - videoH * scale) / 2;
+            const scaledW = width * scale, scaledH = height * scale;
             return { x: mirrored ? cssW - rawX - scaledW : rawX, y: rawY, width: scaledW, height: scaledH };
         }
-
         function classifyCameraError(err) {
             const name = (err && err.name) || 'UnknownError';
-            if (name === 'NotAllowedError' || name === 'PermissionDeniedError') {
-                return { code: name, title: 'Izin kamera ditolak oleh peramban.', detail: 'Pada Chrome Android/Desktop, ketuk ikon gembok di bilah alamat lalu ubah izin Kamera menjadi Izinkan (Allow).' };
-            }
-            if (name === 'NotFoundError' || name === 'DevicesNotFoundError') {
-                return { code: name, title: 'Perangkat kamera tidak ditemukan.', detail: 'Pastikan kamera terhubung atau unggah foto pada tab Guru.' };
-            }
-            if (name === 'NotReadableError' || name === 'TrackStartError') {
-                return { code: name, title: 'Kamera sedang digunakan aplikasi lain.', detail: 'Tutup aplikasi/tab lain yang sedang memakai kamera lalu coba lagi.' };
-            }
-            if (name === 'OverconstrainedError' || name === 'ConstraintNotSatisfiedError') {
-                return { code: name, title: 'Resolusi kamera tidak didukung perangkat ini.', detail: 'Tekan Coba Aktifkan Lagi untuk pengaturan otomatis.' };
-            }
-            if (name === 'SecurityError') {
-                return { code: name, title: 'Akses kamera dibatasi keamanan browser.', detail: 'Pastikan aplikasi dibuka melalui HTTPS atau localhost.' };
-            }
+            if (name === 'NotAllowedError' || name === 'PermissionDeniedError') return { code: name, title: 'Izin kamera ditolak oleh peramban.', detail: 'Pada Chrome Android/Desktop, ketuk ikon gembok di bilah alamat lalu ubah izin Kamera menjadi Izinkan (Allow).' };
+            if (name === 'NotFoundError' || name === 'DevicesNotFoundError') return { code: name, title: 'Perangkat kamera tidak ditemukan.', detail: 'Pastikan kamera terhubung atau unggah foto pada tab Guru.' };
+            if (name === 'NotReadableError' || name === 'TrackStartError') return { code: name, title: 'Kamera sedang digunakan aplikasi lain.', detail: 'Tutup aplikasi/tab lain yang sedang memakai kamera lalu coba lagi.' };
+            if (name === 'OverconstrainedError' || name === 'ConstraintNotSatisfiedError') return { code: name, title: 'Resolusi kamera tidak didukung perangkat ini.', detail: 'Tekan Coba Aktifkan Lagi untuk pengaturan otomatis.' };
             return { code: name, title: 'Gagal mengakses kamera.', detail: 'Klik ikon gembok di address bar lalu ubah Camera menjadi Allow.' };
         }
-
         function renderCameraError(info, showRetry = true) {
             const camMsg = document.getElementById('camera-message');
-            const badgeText = document.getElementById('ai-status-text');
-            const badgeDot = document.getElementById('ai-status-dot');
             if (camMsg) {
                 camMsg.classList.remove('hidden');
-                camMsg.innerHTML = `
-                    <i data-lucide="camera-off" class="w-7 h-7 sm:w-8 sm:h-8 mb-1.5 sm:mb-2 text-amber-400 shrink-0"></i>
-                    <p class="text-xs sm:text-sm font-medium leading-tight">${escapeHtml(info.title)}</p>
-                    <p class="text-[11px] text-slate-300 mt-1 mb-2.5 sm:mb-3 max-w-sm leading-snug">Kode: <b>${escapeHtml(info.code)}</b>. ${escapeHtml(info.detail)}</p>
-                    <div class="flex flex-wrap items-center justify-center gap-2">
-                        ${showRetry ? `<button type="button" onclick="initCameraAndAI()" class="px-3 sm:px-3.5 py-1.5 bg-white/15 hover:bg-white/25 border border-white/25 rounded-xl text-[11px] sm:text-xs font-semibold transition-colors">Coba Aktifkan Lagi</button>` : ''}
-                        <button type="button" onclick="downloadSelfHtml()" class="px-3 sm:px-3.5 py-1.5 bg-[#007AFF] hover:bg-[#0062CC] rounded-xl text-[11px] sm:text-xs font-semibold text-white transition-colors shadow-sm">Unduh &amp; Buka di Browser</button>
-                    </div>
-                `;
+                camMsg.innerHTML = `<i data-lucide="camera-off" class="w-7 h-7 sm:w-8 sm:h-8 mb-1.5 sm:mb-2 text-amber-400 shrink-0"></i><p class="text-xs sm:text-sm font-medium leading-tight">${escapeHtml(info.title)}</p><p class="text-[11px] text-slate-300 mt-1 mb-2.5 sm:mb-3 max-w-sm leading-snug">Kode: <b>${escapeHtml(info.code)}</b>. ${escapeHtml(info.detail)}</p><div class="flex flex-wrap items-center justify-center gap-2">${showRetry ? '<button type="button" onclick="initCameraAndAI()" class="px-3 sm:px-3.5 py-1.5 bg-white/15 hover:bg-white/25 border border-white/25 rounded-xl text-[11px] sm:text-xs font-semibold transition-colors">Coba Aktifkan Lagi</button>' : ''}<button type="button" onclick="downloadSelfHtml()" class="px-3 sm:px-3.5 py-1.5 bg-[#007AFF] hover:bg-[#0062CC] rounded-xl text-[11px] sm:text-xs font-semibold text-white transition-colors shadow-sm">Unduh &amp; Buka di Browser</button></div>`;
             }
             refreshIcons();
-            if (badgeText) badgeText.textContent = 'Kamera Nonaktif';
-            if (badgeDot) badgeDot.className = 'w-2 h-2 rounded-full bg-[#FF3B30]';
+            document.getElementById('ai-status-text').textContent = 'Kamera Nonaktif';
+            document.getElementById('ai-status-dot').className = 'w-2 h-2 rounded-full bg-[#FF3B30]';
             updateDetectionUI();
         }
-
         async function loadDetectorBackend() {
             if (faceModel) return 'blazeface';
             if (nativeDetector) return 'native';
             if (typeof blazeface !== 'undefined' && typeof tf !== 'undefined') {
-                try {
-                    await tf.setBackend('webgl');
-                    await tf.ready();
-                    faceModel = await blazeface.load();
-                    return 'blazeface';
-                } catch (_) {
-                    try {
-                        await tf.setBackend('cpu');
-                        await tf.ready();
-                        faceModel = await blazeface.load();
-                        return 'blazeface';
-                    } catch (_) {}
-                }
+                try { await tf.setBackend('webgl'); await tf.ready(); faceModel = await blazeface.load(); return 'blazeface'; }
+                catch (_) { try { await tf.setBackend('cpu'); await tf.ready(); faceModel = await blazeface.load(); return 'blazeface'; } catch (_) {} }
             }
             if (typeof window.FaceDetector === 'function') {
-                try {
-                    nativeDetector = new window.FaceDetector({ fastMode: true, maxDetectedFaces: 3 });
-                    return 'native';
-                } catch (_) {}
+                try { nativeDetector = new window.FaceDetector({ fastMode: true, maxDetectedFaces: 3 }); return 'native'; } catch (_) {}
             }
             return 'none';
         }
-
         async function checkMultipleCameras() {
             if (!navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) return;
             try {
-                const devices = await navigator.mediaDevices.enumerateDevices();
-                const count = devices.filter(d => d.kind === 'videoinput').length;
-                const switchBtn = document.getElementById('btn-switch-camera');
-                if (switchBtn && cameraActive && count > 1) switchBtn.classList.remove('hidden');
+                const devs = await navigator.mediaDevices.enumerateDevices();
+                const sw = document.getElementById('btn-switch-camera');
+                if (sw && cameraActive && devs.filter(d => d.kind === 'videoinput').length > 1) sw.classList.remove('hidden');
             } catch (_) {}
         }
-
-        function toggleFacingMode() {
-            currentFacingMode = currentFacingMode === 'user' ? 'environment' : 'user';
-            initCameraAndAI(currentFacingMode);
-        }
-
+        function toggleFacingMode() { currentFacingMode = currentFacingMode === 'user' ? 'environment' : 'user'; initCameraAndAI(currentFacingMode); }
         async function initCameraAndAI(requestedFacing) {
-            const myToken = ++initToken;
-            const targetFacing = requestedFacing || currentFacingMode;
+            const myToken = ++initToken, targetFacing = requestedFacing || currentFacingMode;
             const camMsg = document.getElementById('camera-message');
-            const badgeText = document.getElementById('ai-status-text');
-            const badgeDot = document.getElementById('ai-status-dot');
-
-            stopCameraStream();
-            isFaceDetected = false;
-            isManualMode = false;
-
+            stopCameraStream(); isFaceDetected = false; isManualMode = false;
             if (!isSecureCameraContext() || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-                renderCameraError({
-                    code: isSecureCameraContext() ? 'UnsupportedAPI' : 'InsecureContext',
-                    title: 'API Kamera tidak didukung pada konteks ini.',
-                    detail: 'Pastikan halaman dibuka melalui HTTPS atau localhost, atau unduh file ini dan buka langsung di Chrome/Edge.'
-                }, false);
+                renderCameraError({ code: isSecureCameraContext() ? 'UnsupportedAPI' : 'InsecureContext', title: 'API Kamera tidak didukung pada konteks ini.', detail: 'Buka melalui HTTPS atau localhost, atau unduh file ini lalu buka langsung di Chrome.' }, false);
                 return;
             }
+            camMsg.classList.remove('hidden');
+            camMsg.innerHTML = '<i data-lucide="camera" class="w-7 h-7 sm:w-8 sm:h-8 mb-2 text-[#007AFF] animate-pulse"></i><p class="text-xs sm:text-sm font-medium">Mengaktifkan kamera &amp; model AI...</p>';
+            refreshIcons();
+            document.getElementById('ai-status-text').textContent = 'Memuat AI...';
+            document.getElementById('ai-status-dot').className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse';
 
-            if (camMsg) {
-                camMsg.classList.remove('hidden');
-                camMsg.innerHTML = `<i data-lucide="camera" class="w-7 h-7 sm:w-8 sm:h-8 mb-2 text-[#007AFF] animate-pulse"></i><p class="text-xs sm:text-sm font-medium">Mengaktifkan kamera &amp; model AI...</p>`;
-                refreshIcons();
-            }
-            if (badgeText) badgeText.textContent = 'Memuat AI...';
-            if (badgeDot) badgeDot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse';
-
-            const constraintChain = [
+            const chain = [
                 { video: { facingMode: { ideal: targetFacing }, width: { ideal: 640, max: 1280 }, height: { ideal: 480, max: 960 } }, audio: false },
                 { video: { facingMode: { ideal: targetFacing } }, audio: false },
                 { video: true, audio: false }
             ];
-
-            let stream = null;
-            let lastErr = null;
-            for (const constraints of constraintChain) {
-                try {
-                    stream = await navigator.mediaDevices.getUserMedia(constraints);
-                    break;
-                } catch (err) {
-                    lastErr = err;
-                    if (err && (err.name === 'NotAllowedError' || err.name === 'PermissionDeniedError')) break;
-                }
+            let stream = null, lastErr = null;
+            for (const c of chain) {
+                try { stream = await navigator.mediaDevices.getUserMedia(c); break; }
+                catch (err) { lastErr = err; if (err && (err.name === 'NotAllowedError' || err.name === 'PermissionDeniedError')) break; }
             }
+            if (myToken !== initToken) { if (stream) stream.getTracks().forEach(t => t.stop()); return; }
+            if (!stream) { renderCameraError(classifyCameraError(lastErr), true); return; }
 
-            if (myToken !== initToken) {
-                if (stream) stream.getTracks().forEach(t => t.stop());
-                return;
-            }
-            if (!stream) {
-                renderCameraError(classifyCameraError(lastErr), true);
-                return;
-            }
-
-            currentStream = stream;
-            currentFacingMode = targetFacing;
+            currentStream = stream; currentFacingMode = targetFacing;
             video.classList.toggle('mirror-video', targetFacing === 'user');
-
             const track = stream.getVideoTracks()[0];
-            if (track) {
-                track.onended = () => {
-                    if (myToken !== initToken) return;
-                    cameraActive = false;
-                    isFaceDetected = false;
-                    renderCameraError({ code: 'TrackEnded', title: 'Koneksi kamera terputus.', detail: 'Ketuk Coba Aktifkan Lagi.' }, true);
-                };
-            }
-
-            video.srcObject = stream;
-            video.setAttribute('playsinline', '');
-            video.setAttribute('webkit-playsinline', '');
-            video.muted = true;
-
-            await new Promise(resolve => {
-                if (video.readyState >= 1) return resolve();
-                const onLoaded = () => { video.removeEventListener('loadedmetadata', onLoaded); resolve(); };
-                video.addEventListener('loadedmetadata', onLoaded);
-                setTimeout(resolve, 2500);
-            });
-
+            if (track) track.onended = () => { if (myToken === initToken) { cameraActive = false; isFaceDetected = false; renderCameraError({ code: 'TrackEnded', title: 'Koneksi kamera terputus.', detail: 'Ketuk Coba Aktifkan Lagi.' }, true); } };
+            video.srcObject = stream; video.setAttribute('playsinline', ''); video.setAttribute('webkit-playsinline', ''); video.muted = true;
+            await new Promise(resolve => { if (video.readyState >= 1) return resolve(); const fn = () => { video.removeEventListener('loadedmetadata', fn); resolve(); }; video.addEventListener('loadedmetadata', fn); setTimeout(resolve, 2500); });
             await video.play().catch(() => {});
             if (myToken !== initToken) return;
-
-            cameraActive = true;
-            syncCanvasSize();
-            checkMultipleCameras();
-
-            if (camMsg) camMsg.innerHTML = `<p class="text-sm font-medium">Memuat model AI Face...</p>`;
+            cameraActive = true; syncCanvasSize(); checkMultipleCameras();
+            camMsg.innerHTML = '<p class="text-sm font-medium">Memuat model AI Face...</p>';
             detectorBackend = await loadDetectorBackend();
             if (myToken !== initToken) return;
-            if (camMsg) camMsg.classList.add('hidden');
-
+            camMsg.classList.add('hidden');
             if (detectorBackend === 'none') {
-                isManualMode = true;
-                isFaceDetected = true;
-                badgeText.textContent = 'Kamera Aktif';
-                badgeDot.className = 'w-2 h-2 rounded-full bg-amber-500';
+                isManualMode = true; isFaceDetected = true;
+                document.getElementById('ai-status-text').textContent = 'Kamera Aktif';
+                document.getElementById('ai-status-dot').className = 'w-2 h-2 rounded-full bg-amber-500';
                 updateDetectionUI();
             } else {
-                isManualMode = false;
-                isFaceDetected = false;
-                badgeText.textContent = 'AI Face Ready';
-                badgeDot.className = 'w-2 h-2 rounded-full bg-[#34C759] animate-pulse';
-                updateDetectionUI();
-                scheduleDetectionTick();
+                document.getElementById('ai-status-text').textContent = 'AI Face Ready';
+                document.getElementById('ai-status-dot').className = 'w-2 h-2 rounded-full bg-[#34C759] animate-pulse';
+                updateDetectionUI(); scheduleDetectionTick();
             }
         }
-
         function updateDetectionUI() {
-            const statusEl = document.getElementById('detection-status');
-            const banner = document.getElementById('verified-banner');
-            const btnMasuk = document.getElementById('btn-masuk');
-            const btnPulang = document.getElementById('btn-pulang');
-            const select = document.getElementById('teacher-select');
-            const hasTeacher = Boolean(select && select.value);
-
+            const st = document.getElementById('detection-status'), bn = document.getElementById('verified-banner');
+            const b1 = document.getElementById('btn-masuk'), b2 = document.getElementById('btn-pulang');
+            const hasT = Boolean(document.getElementById('teacher-select')?.value);
             if (isManualMode && cameraActive) {
-                if (statusEl) { statusEl.textContent = 'Mode Manual (Kamera Aktif)'; statusEl.className = 'font-bold text-[#FF9500]'; }
-                if (banner) { banner.textContent = 'Kamera aktif! Silakan klik tombol absen.'; banner.classList.remove('hidden'); }
-                if (btnMasuk) btnMasuk.disabled = !hasTeacher;
-                if (btnPulang) btnPulang.disabled = !hasTeacher;
+                st.textContent = 'Mode Manual (Kamera Aktif)'; st.className = 'font-bold text-[#FF9500]';
+                bn.textContent = 'Kamera aktif! Silakan klik tombol absen.'; bn.classList.remove('hidden');
+                b1.disabled = !hasT; b2.disabled = !hasT;
             } else if (isFaceDetected && cameraActive) {
-                if (statusEl) { statusEl.textContent = 'Terdeteksi (Siap Absen)'; statusEl.className = 'font-bold text-[#34C759]'; }
-                if (banner) { banner.textContent = 'Wajah terverifikasi! Silakan klik tombol absen.'; banner.classList.remove('hidden'); }
-                if (btnMasuk) btnMasuk.disabled = !hasTeacher;
-                if (btnPulang) btnPulang.disabled = !hasTeacher;
+                st.textContent = 'Terdeteksi (Siap Absen)'; st.className = 'font-bold text-[#34C759]';
+                bn.textContent = 'Wajah terverifikasi! Silakan klik tombol absen.'; bn.classList.remove('hidden');
+                b1.disabled = !hasT; b2.disabled = !hasT;
             } else {
-                if (statusEl) { statusEl.textContent = 'Tidak Terdeteksi'; statusEl.className = 'font-bold text-[#FF3B30]'; }
-                if (banner) banner.classList.add('hidden');
-                if (btnMasuk) btnMasuk.disabled = true;
-                if (btnPulang) btnPulang.disabled = true;
+                st.textContent = 'Tidak Terdeteksi'; st.className = 'font-bold text-[#FF3B30]';
+                bn.classList.add('hidden'); b1.disabled = true; b2.disabled = true;
             }
         }
-
         function scheduleDetectionTick() {
             if (detectionTimer) clearTimeout(detectionTimer);
             const tick = async () => {
@@ -884,83 +527,43 @@
                     try {
                         const boxes = [];
                         if (detectorBackend === 'blazeface' && faceModel) {
-                            const preds = await faceModel.estimateFaces(video, false);
-                            preds.forEach(p => {
-                                boxes.push({
-                                    x: p.topLeft[0],
-                                    y: p.topLeft[1],
-                                    width: Math.max(0, p.bottomRight[0] - p.topLeft[0]),
-                                    height: Math.max(0, p.bottomRight[1] - p.topLeft[1]),
-                                    prob: p.probability ? Number(p.probability[0]) : 0.95
-                                });
-                            });
+                            (await faceModel.estimateFaces(video, false)).forEach(p => boxes.push({ x: p.topLeft[0], y: p.topLeft[1], width: Math.max(0, p.bottomRight[0] - p.topLeft[0]), height: Math.max(0, p.bottomRight[1] - p.topLeft[1]), prob: p.probability ? Number(p.probability[0]) : 0.95 }));
                         } else if (detectorBackend === 'native' && nativeDetector) {
-                            const detected = await nativeDetector.detect(video);
-                            detected.forEach(d => {
-                                const r = d.boundingBox;
-                                boxes.push({ x: r.x, y: r.y, width: r.width, height: r.height, prob: 0.96 });
-                            });
+                            (await nativeDetector.detect(video)).forEach(d => { const r = d.boundingBox; boxes.push({ x: r.x, y: r.y, width: r.width, height: r.height, prob: 0.96 }); });
                         }
-
                         syncCanvasSize();
-                        const rect = camContainer.getBoundingClientRect();
-                        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-                        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-                        ctx.clearRect(0, 0, rect.width, rect.height);
-
+                        const rect = camContainer.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
+                        ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, rect.width, rect.height);
                         const mirrored = currentFacingMode === 'user';
                         boxes.forEach(b => {
                             const box = mapVideoBoxToCanvas(b.x, b.y, b.width, b.height, video.videoWidth, video.videoHeight, rect.width, rect.height, mirrored);
                             const pct = Math.min(100, Math.max(1, Math.round(b.prob * 100)));
-                            ctx.strokeStyle = '#34C759';
-                            ctx.lineWidth = 3;
-                            ctx.strokeRect(box.x, box.y, box.width, box.height);
-                            const label = `Wajah (${pct}%)`;
-                            ctx.font = 'bold 12px Inter, -apple-system, sans-serif';
-                            const lw = Math.max(96, Math.ceil(ctx.measureText(label).width) + 16);
-                            const lh = 24;
-                            const lx = Math.max(0, Math.min(rect.width - lw, box.x));
-                            const ly = Math.max(0, box.y - lh);
-                            ctx.fillStyle = '#34C759';
-                            ctx.fillRect(lx, ly, lw, lh);
-                            ctx.fillStyle = '#FFFFFF';
-                            ctx.fillText(label, lx + 8, ly + 16);
+                            ctx.strokeStyle = '#34C759'; ctx.lineWidth = 3; ctx.strokeRect(box.x, box.y, box.width, box.height);
+                            const label = `Wajah (${pct}%)`; ctx.font = 'bold 12px Inter, -apple-system, sans-serif';
+                            const lw = Math.max(96, Math.ceil(ctx.measureText(label).width) + 16), lh = 24;
+                            const lx = Math.max(0, Math.min(rect.width - lw, box.x)), ly = Math.max(0, box.y - lh);
+                            ctx.fillStyle = '#34C759'; ctx.fillRect(lx, ly, lw, lh);
+                            ctx.fillStyle = '#FFFFFF'; ctx.fillText(label, lx + 8, ly + 16);
                         });
-
-                        isFaceDetected = boxes.length > 0;
-                        updateDetectionUI();
-                    } catch (_) {}
-                    finally { isInferring = false; }
+                        isFaceDetected = boxes.length > 0; updateDetectionUI();
+                    } catch (_) {} finally { isInferring = false; }
                 }
-                if (cameraActive && currentStream && detectorBackend !== 'none') {
-                    detectionTimer = setTimeout(tick, 320);
-                }
+                if (cameraActive && currentStream && detectorBackend !== 'none') detectionTimer = setTimeout(tick, 320);
             };
             detectionTimer = setTimeout(tick, 180);
         }
-
         function captureSnapshot() {
             if (!cameraActive || !video || video.readyState < 2 || video.videoWidth <= 0) return null;
             try {
-                const maxDim = 240;
-                const scale = Math.min(maxDim / video.videoWidth, maxDim / video.videoHeight, 1);
-                const w = Math.max(1, Math.round(video.videoWidth * scale));
-                const h = Math.max(1, Math.round(video.videoHeight * scale));
-                const snapCanvas = document.createElement('canvas');
-                snapCanvas.width = w;
-                snapCanvas.height = h;
-                const snapCtx = snapCanvas.getContext('2d');
-                if (currentFacingMode === 'user') {
-                    snapCtx.translate(w, 0);
-                    snapCtx.scale(-1, 1);
-                }
-                snapCtx.drawImage(video, 0, 0, w, h);
-                return snapCanvas.toDataURL('image/jpeg', 0.68);
-            } catch (e) {
-                return null;
-            }
+                const scale = Math.min(240 / video.videoWidth, 240 / video.videoHeight, 1);
+                const w = Math.max(1, Math.round(video.videoWidth * scale)), h = Math.max(1, Math.round(video.videoHeight * scale));
+                const sc = document.createElement('canvas'); sc.width = w; sc.height = h;
+                const sctx = sc.getContext('2d');
+                if (currentFacingMode === 'user') { sctx.translate(w, 0); sctx.scale(-1, 1); }
+                sctx.drawImage(video, 0, 0, w, h);
+                return sc.toDataURL('image/jpeg', 0.68);
+            } catch (_) { return null; }
         }
-
         function captureRegPhotoFromCamera() {
             const snap = captureSnapshot();
             if (!snap) return showToast('Kamera belum aktif. Aktifkan kamera atau gunakan Upload / Kamera HP.', true);
@@ -968,19 +571,14 @@
             document.getElementById('photo-preview-box').innerHTML = `<img src="${snap}" class="w-full h-full object-cover" alt="Foto guru">`;
             showToast('Foto referensi berhasil diambil dari kamera!');
         }
-
         function handleRegPhotoUpload(event) {
-            const file = event.target.files && event.target.files[0];
-            if (!file) return;
+            const file = event.target.files && event.target.files[0]; if (!file) return;
             const reader = new FileReader();
             reader.onload = (e) => {
                 const img = new Image();
                 img.onload = () => {
-                    const maxDim = 240;
-                    const scale = Math.min(maxDim / img.width, maxDim / img.height, 1);
-                    const c = document.createElement('canvas');
-                    c.width = Math.max(1, Math.round(img.width * scale));
-                    c.height = Math.max(1, Math.round(img.height * scale));
+                    const scale = Math.min(240 / img.width, 240 / img.height, 1);
+                    const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(img.width * scale)); c.height = Math.max(1, Math.round(img.height * scale));
                     c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
                     capturedRegPhoto = c.toDataURL('image/jpeg', 0.72);
                     document.getElementById('photo-preview-box').innerHTML = `<img src="${capturedRegPhoto}" class="w-full h-full object-cover" alt="Foto guru">`;
@@ -988,331 +586,105 @@
                 };
                 img.src = e.target.result;
             };
-            reader.readAsDataURL(file);
-            event.target.value = '';
+            reader.readAsDataURL(file); event.target.value = '';
         }
-
         function renderTeacherSelect() {
-            const select = document.getElementById('teacher-select');
-            if (!select) return;
-            const prev = select.value;
-            select.innerHTML = teachers.length
-                ? teachers.map(t => `<option value="${escapeHtml(t.id)}">${escapeHtml(t.name)} — (${escapeHtml(t.subject)})</option>`).join('')
-                : '<option value="">Belum ada data guru</option>';
-            if (prev && teachers.some(t => t.id === prev)) select.value = prev;
+            const sel = document.getElementById('teacher-select'); if (!sel) return;
+            const prev = sel.value;
+            sel.innerHTML = teachers.length ? teachers.map(t => `<option value="${escapeHtml(t.id)}">${escapeHtml(t.name)} — (${escapeHtml(t.subject)})</option>`).join('') : '<option value="">Belum ada data guru</option>';
+            if (prev && teachers.some(t => t.id === prev)) sel.value = prev;
         }
-
         function renderTeacherTable() {
-            const tbody = document.getElementById('teacher-table-body');
-            if (!tbody) return;
-            if (!teachers.length) {
-                tbody.innerHTML = '<tr><td colspan="3" class="py-6 text-center text-xs text-[#8E8E93]">Belum ada data guru terdaftar.</td></tr>';
-                return;
-            }
-            tbody.innerHTML = teachers.map(t => `
-                <tr class="border-b border-black/5 hover:bg-white/40 transition-colors">
-                    <td class="py-3 px-2">
-                        <div class="flex items-center gap-2.5">
-                            ${t.photo
-                                ? `<img src="${escapeHtml(t.photo)}" alt="${escapeHtml(t.name)}" class="w-9 h-9 rounded-full object-cover border border-white/80 shadow-sm shrink-0">`
-                                : `<div class="w-9 h-9 rounded-full ${escapeHtml(t.color || 'bg-indigo-100 text-indigo-600')} flex items-center justify-center text-xs font-bold shrink-0">${escapeHtml(t.initials || 'GR')}</div>`
-                            }
-                            <span class="font-semibold text-xs text-[#1C1C1E]">${escapeHtml(t.name)}</span>
-                        </div>
-                    </td>
-                    <td class="py-3 px-2 text-xs text-[#636366] font-mono">${escapeHtml(t.nip)}</td>
-                    <td class="py-3 px-2"><span class="inline-block px-2.5 py-1 rounded-full text-[10px] font-semibold bg-[#007AFF]/10 text-[#007AFF]">${escapeHtml(t.subject)}</span></td>
-                </tr>
-            `).join('');
+            const tb = document.getElementById('teacher-table-body'); if (!tb) return;
+            tb.innerHTML = teachers.length ? teachers.map(t => `<tr class="border-b border-black/5 hover:bg-white/40 transition-colors"><td class="py-3 px-2"><div class="flex items-center gap-2.5">${t.photo ? `<img src="${escapeHtml(t.photo)}" alt="${escapeHtml(t.name)}" class="w-9 h-9 rounded-full object-cover border border-white/80 shadow-sm shrink-0">` : `<div class="w-9 h-9 rounded-full ${escapeHtml(t.color || 'bg-indigo-100 text-indigo-600')} flex items-center justify-center text-xs font-bold shrink-0">${escapeHtml(t.initials || 'GR')}</div>`}<span class="font-semibold text-xs text-[#1C1C1E]">${escapeHtml(t.name)}</span></div></td><td class="py-3 px-2 text-xs text-[#636366] font-mono">${escapeHtml(t.nip)}</td><td class="py-3 px-2"><span class="inline-block px-2.5 py-1 rounded-full text-[10px] font-semibold bg-[#007AFF]/10 text-[#007AFF]">${escapeHtml(t.subject)}</span></td></tr>`).join('') : '<tr><td colspan="3" class="py-6 text-center text-xs text-[#8E8E93]">Belum ada data guru terdaftar.</td></tr>';
         }
-
         function updateStatsAndLogs() {
-            const todayKey = getLocalDateKey();
-            const todayLogs = logs.filter(l => l.timestamp === todayKey);
-            const presentIds = new Set(todayLogs.filter(l => l.type === 'Masuk').map(l => l.teacherId));
-            const lateIds = new Set(todayLogs.filter(l => l.type === 'Masuk' && l.isLate).map(l => l.teacherId));
-
+            const todayKey = getLocalDateKey(), todayLogs = logs.filter(l => l.timestamp === todayKey);
             document.getElementById('stat-total').textContent = teachers.length;
-            document.getElementById('stat-present').textContent = presentIds.size;
-            document.getElementById('stat-late').textContent = lateIds.size;
-
-            const logContainer = document.getElementById('today-logs-list');
-            if (!logContainer) return;
-            if (!todayLogs.length) {
-                logContainer.innerHTML = '<div class="text-center py-6 text-xs text-[#8E8E93]">Belum ada aktivitas absensi hari ini.</div>';
-                return;
-            }
-            logContainer.innerHTML = todayLogs.map(l => `
-                <div class="flex items-center justify-between p-3 rounded-2xl bg-white/60 border border-white/80 shadow-sm gap-2">
-                    <div class="flex items-center gap-3 min-w-0">
-                        ${l.photo
-                            ? `<img src="${escapeHtml(l.photo)}" alt="${escapeHtml(l.teacherName)}" class="w-10 h-10 rounded-full object-cover border border-white shadow-sm shrink-0">`
-                            : `<div class="w-10 h-10 rounded-full ${escapeHtml(l.color || 'bg-indigo-100 text-indigo-600')} flex items-center justify-center text-xs font-bold shrink-0">${escapeHtml(l.initials || 'GR')}</div>`
-                        }
-                        <div class="min-w-0">
-                            <div class="text-xs font-bold text-[#1C1C1E] truncate">${escapeHtml(l.teacherName)}</div>
-                            <div class="text-[11px] text-[#636366] flex items-center gap-1.5">
-                                <span class="font-semibold ${l.type === 'Masuk' ? 'text-[#34C759]' : 'text-[#FF3B30]'}">Absen ${escapeHtml(l.type)}</span>
-                                <span>•</span>
-                                <span>${escapeHtml(l.time)}</span>
-                            </div>
-                        </div>
-                    </div>
-                    <span class="px-2.5 py-1 rounded-full text-[10px] font-bold shrink-0 ${l.isLate ? 'bg-amber-100 text-amber-700' : 'bg-emerald-100 text-emerald-700'}">
-                        ${l.isLate ? 'Terlambat' : 'Tepat Waktu'}
-                    </span>
-                </div>
-            `).join('');
+            document.getElementById('stat-present').textContent = new Set(todayLogs.filter(l => l.type === 'Masuk').map(l => l.teacherId)).size;
+            document.getElementById('stat-late').textContent = new Set(todayLogs.filter(l => l.type === 'Masuk' && l.isLate).map(l => l.teacherId)).size;
+            const lc = document.getElementById('today-logs-list');
+            lc.innerHTML = todayLogs.length ? todayLogs.map(l => `<div class="flex items-center justify-between p-3 rounded-2xl bg-white/60 border border-white/80 shadow-sm gap-2"><div class="flex items-center gap-3 min-w-0">${l.photo ? `<img src="${escapeHtml(l.photo)}" alt="${escapeHtml(l.teacherName)}" class="w-10 h-10 rounded-full object-cover border border-white shadow-sm shrink-0">` : `<div class="w-10 h-10 rounded-full ${escapeHtml(l.color || 'bg-indigo-100 text-indigo-600')} flex items-center justify-center text-xs font-bold shrink-0">${escapeHtml(l.initials || 'GR')}</div>`}<div class="min-w-0"><div class="text-xs font-bold text-[#1C1C1E] truncate">${escapeHtml(l.teacherName)}</div><div class="text-[11px] text-[#636366] flex items-center gap-1.5"><span class="font-semibold ${l.type === 'Masuk' ? 'text-[#34C759]' : 'text-[#FF3B30]'}">Absen ${escapeHtml(l.type)}</span><span>•</span><span>${escapeHtml(l.time)}</span></div></div></div><span class="px-2.5 py-1 rounded-full text-[10px] font-bold shrink-0 ${l.isLate ? 'bg-amber-100 text-amber-700' : 'bg-emerald-100 text-emerald-700'}">${l.isLate ? 'Terlambat' : 'Tepat Waktu'}</span></div>`).join('') : '<div class="text-center py-6 text-xs text-[#8E8E93]">Belum ada aktivitas absensi hari ini.</div>';
         }
-
         function renderRecapTable() {
-            const tbody = document.getElementById('recap-table-body');
-            if (!tbody) return;
-            if (!logs.length) {
-                tbody.innerHTML = '<tr><td colspan="4" class="py-8 text-center text-xs text-[#8E8E93]">Belum ada riwayat absensi.</td></tr>';
-                return;
-            }
-            tbody.innerHTML = logs.map(l => `
-                <tr class="border-b border-black/5 hover:bg-white/40 transition-colors">
-                    <td class="py-3 px-2">
-                        ${l.photo
-                            ? `<img src="${escapeHtml(l.photo)}" alt="Bukti ${escapeHtml(l.teacherName)}" class="w-10 h-10 rounded-xl object-cover border border-white shadow-sm">`
-                            : `<div class="w-10 h-10 rounded-xl bg-black/5 flex items-center justify-center text-[10px] text-[#8E8E93]">N/A</div>`
-                        }
-                    </td>
-                    <td class="py-3 px-2 text-xs text-[#1C1C1E]"><div class="font-semibold">${escapeHtml(l.date)}</div><div class="text-[11px] text-[#636366]">${escapeHtml(l.time)}</div></td>
-                    <td class="py-3 px-2 text-xs"><div class="font-semibold text-[#1C1C1E]">${escapeHtml(l.teacherName)}</div><div class="text-[11px] text-[#636366]">${escapeHtml(l.subject)}</div></td>
-                    <td class="py-3 px-2"><span class="px-2.5 py-1 rounded-full text-[10px] font-bold ${l.type === 'Masuk' ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">${escapeHtml(l.type)}</span></td>
-                </tr>
-            `).join('');
+            const tb = document.getElementById('recap-table-body');
+            tb.innerHTML = logs.length ? logs.map(l => `<tr class="border-b border-black/5 hover:bg-white/40 transition-colors"><td class="py-3 px-2">${l.photo ? `<img src="${escapeHtml(l.photo)}" alt="Bukti ${escapeHtml(l.teacherName)}" class="w-10 h-10 rounded-xl object-cover border border-white shadow-sm">` : '<div class="w-10 h-10 rounded-xl bg-black/5 flex items-center justify-center text-[10px] text-[#8E8E93]">N/A</div>'}</td><td class="py-3 px-2 text-xs text-[#1C1C1E]"><div class="font-semibold">${escapeHtml(l.date)}</div><div class="text-[11px] text-[#636366]">${escapeHtml(l.time)}</div></td><td class="py-3 px-2 text-xs"><div class="font-semibold text-[#1C1C1E]">${escapeHtml(l.teacherName)}</div><div class="text-[11px] text-[#636366]">${escapeHtml(l.subject)}</div></td><td class="py-3 px-2"><span class="px-2.5 py-1 rounded-full text-[10px] font-bold ${l.type === 'Masuk' ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">${escapeHtml(l.type)}</span></td></tr>`).join('') : '<tr><td colspan="4" class="py-8 text-center text-xs text-[#8E8E93]">Belum ada riwayat absensi.</td></tr>';
         }
-
         function showToast(message, isError = false) {
             const toast = document.getElementById('toast');
-            if (!toast) return;
             if (toastTimer) clearTimeout(toastTimer);
             toast.textContent = message;
             toast.className = `fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl text-xs font-semibold text-white shadow-xl backdrop-blur-xl transition-all duration-300 text-center max-w-[90vw] pointer-events-none ${isError ? 'bg-[#FF3B30]/95' : 'bg-[#1C1C1E]/90'}`;
             toast.classList.remove('hidden', 'opacity-0', 'translate-y-4');
-            toastTimer = setTimeout(() => {
-                toast.classList.add('opacity-0', 'translate-y-4');
-                setTimeout(() => toast.classList.add('hidden'), 300);
-            }, 3000);
+            toastTimer = setTimeout(() => { toast.classList.add('opacity-0', 'translate-y-4'); setTimeout(() => toast.classList.add('hidden'), 300); }, 3000);
         }
-
         async function recordAttendance(type) {
-            const select = document.getElementById('teacher-select');
-            const teacher = teachers.find(t => t.id === select.value);
-            if (!teacher) return showToast('Pilih nama guru terlebih dahulu.', true);
-
+            const t = teachers.find(x => x.id === document.getElementById('teacher-select').value);
+            if (!t) return showToast('Pilih nama guru terlebih dahulu.', true);
             const now = new Date();
-            const dateStr = now.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
-            const timeStr = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-            const photoData = captureSnapshot();
-            const isLate = type === 'Masuk' && (now.getHours() > 7 || (now.getHours() === 7 && now.getMinutes() > 30));
-
-            const newLog = {
-                id: Date.now().toString(),
-                teacherId: teacher.id,
-                nip: teacher.nip,
-                teacherName: teacher.name,
-                subject: teacher.subject,
-                initials: teacher.initials,
-                color: teacher.color,
-                type: type,
-                isLate: isLate,
-                date: dateStr,
-                time: timeStr,
-                timestamp: getLocalDateKey(now),
-                photo: photoData || ''
-            };
-
-            logs.unshift(newLog);
-            saveData();
-            updateStatsAndLogs();
-
+            const newLog = { id: Date.now().toString(), teacherId: t.id, nip: t.nip, teacherName: t.name, subject: t.subject, initials: t.initials, color: t.color, type, isLate: type === 'Masuk' && (now.getHours() > 7 || (now.getHours() === 7 && now.getMinutes() > 30)), date: now.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }), time: now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' }), timestamp: getLocalDateKey(now), photo: captureSnapshot() || '' };
+            logs.unshift(newLog); saveData(); updateStatsAndLogs();
             if (isServerConfigured()) {
                 setDbStatus('saving', 'Menyimpan...');
-                try {
-                    if (hasGoogleScriptRun()) {
-                        await callGas('apiRecordAttendance', newLog);
-                    } else {
-                        await fetch(APPS_SCRIPT_URL, {
-                            method: 'POST',
-                            mode: 'no-cors',
-                            headers: { 'Content-Type': 'application/json' },
-                            body: JSON.stringify({ action: 'recordAttendance', ...newLog })
-                        });
-                    }
-                    setDbStatus('connected', 'Terhubung ke Google Sheets');
-                } catch (err) {
-                    setDbStatus('error', 'Gagal Menyimpan');
-                    showToast('Absen tersimpan lokal, namun gagal mengirim ke Google Sheets.', true);
-                    return;
-                }
+                try { await fetch(APPS_SCRIPT_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'recordAttendance', ...newLog }) }); setDbStatus('connected', 'Terhubung ke Server'); }
+                catch (_) { setDbStatus('error', 'Gagal Menyimpan'); showToast('Absen tersimpan lokal, namun gagal mengirim ke server.', true); return; }
             }
-
-            showToast(`Berhasil! ${teacher.name} tercatat Absen ${type} (${timeStr}).`);
+            showToast(`Berhasil! ${t.name} tercatat Absen ${type} (${newLog.time}).`);
         }
-
         async function registerTeacher(e) {
             e.preventDefault();
-            const nip = document.getElementById('reg-nip').value.trim();
-            const name = document.getElementById('reg-name').value.trim();
-            const subject = document.getElementById('reg-subject').value.trim();
-
-            const cleaned = name
-                .replace(/\b(Drs|Dra|Dr|Prof|Ir|H|Hj)\.\s*/gi, '')
-                .replace(/,?\s*(S\.Pd|M\.Pd|S\.Kom|M\.Kom|M\.Si|S\.Si|S\.Ag|M\.Ag|S\.E|M\.M|S\.T|M\.T|S\.H|M\.H)\.?/gi, '')
-                .trim();
+            const nip = document.getElementById('reg-nip').value.trim(), name = document.getElementById('reg-name').value.trim(), subject = document.getElementById('reg-subject').value.trim();
+            const cleaned = name.replace(/\b(Drs|Dra|Dr|Prof|Ir|H|Hj)\.\s*/gi, '').replace(/,?\s*(S\.Pd|M\.Pd|S\.Kom|M\.Kom|M\.Si|S\.Si|S\.Ag|M\.Ag|S\.E|M\.M|S\.T|M\.T|S\.H|M\.H)\.?/gi, '').trim();
             const words = cleaned.split(/\s+/).filter(Boolean);
             const initials = words.length === 0 ? 'GR' : (words.length === 1 ? words[0].slice(0, 2) : (words[0][0] + words[1][0])).toUpperCase();
             const colors = ['bg-indigo-100 text-indigo-600', 'bg-emerald-100 text-emerald-600', 'bg-amber-100 text-amber-600', 'bg-rose-100 text-rose-600'];
-
-            const newTeacher = {
-                id: Date.now().toString(),
-                nip,
-                name,
-                subject,
-                initials,
-                color: colors[teachers.length % colors.length],
-                photo: capturedRegPhoto || ''
-            };
-
-            teachers.push(newTeacher);
-            saveData();
-            renderTeacherSelect();
-            renderTeacherTable();
-            updateStatsAndLogs();
-
+            const newT = { id: Date.now().toString(), nip, name, subject, initials, color: colors[teachers.length % colors.length], photo: capturedRegPhoto || '' };
+            teachers.push(newT); saveData(); renderTeacherSelect(); renderTeacherTable(); updateStatsAndLogs();
             if (isServerConfigured()) {
                 setDbStatus('saving', 'Menyimpan...');
-                try {
-                    if (hasGoogleScriptRun()) {
-                        await callGas('apiAddTeacher', newTeacher);
-                    } else {
-                        await fetch(APPS_SCRIPT_URL, {
-                            method: 'POST',
-                            mode: 'no-cors',
-                            headers: { 'Content-Type': 'application/json' },
-                            body: JSON.stringify({ action: 'addTeacher', ...newTeacher })
-                        });
-                    }
-                    setDbStatus('connected', 'Terhubung ke Google Sheets');
-                } catch (err) {
-                    setDbStatus('error', 'Gagal Menyimpan');
-                    showToast('Data tersimpan lokal, namun gagal sinkron ke Google Sheets.', true);
-                }
+                try { await fetch(APPS_SCRIPT_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'addTeacher', ...newT }) }); setDbStatus('connected', 'Terhubung ke Server'); }
+                catch (_) { setDbStatus('error', 'Gagal Menyimpan'); showToast('Data tersimpan lokal, namun gagal sinkron ke server.', true); }
             }
-
-            document.getElementById('register-form').reset();
-            capturedRegPhoto = null;
-            document.getElementById('photo-preview-box').innerHTML = 'Foto';
+            document.getElementById('register-form').reset(); capturedRegPhoto = null; document.getElementById('photo-preview-box').innerHTML = 'Foto';
             showToast(`Data ${name} berhasil disimpan!`);
         }
-
-        function escapeCsvCell(val) {
-            const s = String(val ?? '');
-            const guarded = /^[=+\-@\t\r]/.test(s) ? "'" + s : s;
-            return `"${guarded.replace(/"/g, '""')}"`;
-        }
-
+        function escapeCsvCell(val) { const s = String(val ?? ''); return `"${(/^[=+\-@\t\r]/.test(s) ? "'" + s : s).replace(/"/g, '""')}"`; }
         function exportCSV() {
             if (!logs.length) return showToast('Belum ada data riwayat untuk diekspor.', true);
-            const headers = ['Tanggal', 'Waktu', 'NIP', 'Nama Pengajar', 'Mata Pelajaran', 'Tipe', 'Keterangan'];
-            const rows = logs.map(l => [l.date, l.time, `'${l.nip || ''}`, l.teacherName, l.subject, l.type, l.isLate ? 'Terlambat' : 'Tepat Waktu']);
-            const csvContent = [headers, ...rows].map(row => row.map(escapeCsvCell).join(',')).join('\n');
-            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = `rekap_absensi_guru_${getLocalDateKey()}.csv`;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
+            const csv = [['Tanggal', 'Waktu', 'NIP', 'Nama Pengajar', 'Mata Pelajaran', 'Tipe', 'Keterangan'], ...logs.map(l => [l.date, l.time, `'${l.nip || ''}`, l.teacherName, l.subject, l.type, l.isLate ? 'Terlambat' : 'Tepat Waktu'])].map(r => r.map(escapeCsvCell).join(',')).join('\n');
+            const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+            const a = document.createElement('a'); a.href = url; a.download = `rekap_absensi_guru_${getLocalDateKey()}.csv`; document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
             showToast('File CSV berhasil diunduh!');
         }
-
-        function openResetModal() {
-            requestAdminAccess('Masukkan PIN Admin untuk menghapus seluruh riwayat absensi.', () => {
-                document.getElementById('reset-modal').classList.remove('hidden');
-            });
-        }
-
-        function closeResetModal() {
-            document.getElementById('reset-modal').classList.add('hidden');
-        }
-
+        function openResetModal() { requestAdminAccess('Masukkan PIN Admin untuk menghapus seluruh riwayat absensi.', () => document.getElementById('reset-modal').classList.remove('hidden')); }
+        function closeResetModal() { document.getElementById('reset-modal').classList.add('hidden'); }
         async function confirmResetLogs() {
-            logs = [];
-            saveData();
-            updateStatsAndLogs();
-            renderRecapTable();
-            closeResetModal();
-
+            logs = []; saveData(); updateStatsAndLogs(); renderRecapTable(); closeResetModal();
             if (isServerConfigured()) {
                 setDbStatus('saving', 'Menghapus di Server...');
-                try {
-                    if (hasGoogleScriptRun()) {
-                        await callGas('apiResetLogs');
-                    } else {
-                        await fetch(APPS_SCRIPT_URL, {
-                            method: 'POST',
-                            mode: 'no-cors',
-                            headers: { 'Content-Type': 'application/json' },
-                            body: JSON.stringify({ action: 'resetLogs' })
-                        });
-                    }
-                    setDbStatus('connected', 'Terhubung ke Google Sheets');
-                } catch (err) {
-                    setDbStatus('error', 'Gagal Sinkron Reset');
-                }
+                try { await fetch(APPS_SCRIPT_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'resetLogs' }) }); setDbStatus('connected', 'Terhubung ke Server'); }
+                catch (_) { setDbStatus('error', 'Gagal Sinkron Reset'); }
             }
-
             showToast('Riwayat absensi berhasil direset.');
         }
-
         function downloadSelfHtml() {
-            const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-            const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8;' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = 'absensi_guru.html';
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
+            const url = URL.createObjectURL(new Blob(['<!DOCTYPE html>\n' + document.documentElement.outerHTML], { type: 'text/html;charset=utf-8;' }));
+            const a = document.createElement('a'); a.href = url; a.download = 'absensi_guru.html'; document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
             showToast('File diunduh! Buka file absensi_guru.html di Chrome/Browser untuk akses kamera penuh.');
         }
-
         document.addEventListener('visibilitychange', () => {
             if (document.hidden || !currentStream || !video) return;
-            const track = currentStream.getVideoTracks()[0];
-            if (!track || track.readyState === 'ended') initCameraAndAI(currentFacingMode);
+            const t = currentStream.getVideoTracks()[0];
+            if (!t || t.readyState === 'ended') initCameraAndAI(currentFacingMode);
             else if (video.paused) video.play().catch(() => {});
         });
-
         window.addEventListener('resize', syncCanvasSize);
         window.addEventListener('orientationchange', syncCanvasSize);
-        window.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') { closePinModal(); closeResetModal(); }
-        });
-
+        window.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closePinModal(); closeResetModal(); } });
         window.onload = () => {
-            video = document.getElementById('videoElement');
-            canvas = document.getElementById('overlayCanvas');
-            camContainer = document.getElementById('camera-container');
-            ctx = canvas ? canvas.getContext('2d') : null;
-
-            refreshIcons();
-            renderTeacherSelect();
-            renderTeacherTable();
-            updateStatsAndLogs();
-            fetchDatabaseFromServer();
-            initCameraAndAI();
+            video = document.getElementById('videoElement'); canvas = document.getElementById('overlayCanvas'); camContainer = document.getElementById('camera-container'); ctx = canvas ? canvas.getContext('2d') : null;
+            refreshIcons(); fetchDatabaseFromServer(); initCameraAndAI();
         };
     </script>
-
-</body></html>
+</body>
+</html>
