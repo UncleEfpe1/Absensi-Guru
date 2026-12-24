@@ -69,7 +69,7 @@
                 </button>
                 <button id="tab-recap" type="button" role="tab" aria-selected="false" onclick="switchTab('recap')"
                     class="tab-btn flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl text-xs sm:text-sm font-medium transition-all duration-200 text-[#636366] hover:text-[#1C1C1E]">
-                    <i data-lucide="clipboard-list" class="w-4 h-4 shrink-0"></i>
+                    <i data-lucide="lock" class="w-3.5 h-3.5 shrink-0"></i>
                     <span class="truncate">Rekap</span>
                 </button>
             </nav>
@@ -224,9 +224,14 @@
 
         <section id="view-recap" class="hidden space-y-5">
             <div class="ios-glass-card rounded-[28px] p-5 sm:p-6 space-y-5">
-                <div>
-                    <h2 class="text-lg font-bold text-[#1C1C1E]">Rekapitulasi Kehadiran Guru</h2>
-                    <p class="text-xs text-[#636366] mt-0.5">Riwayat absensi masuk, pulang, dan bukti tangkapan wajah.</p>
+                <div class="flex items-center justify-between gap-2">
+                    <div>
+                        <h2 class="text-lg font-bold text-[#1C1C1E]">Rekapitulasi Kehadiran Guru</h2>
+                        <p class="text-xs text-[#636366] mt-0.5">Riwayat absensi masuk, pulang, dan bukti tangkapan wajah.</p>
+                    </div>
+                    <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-[#34C759] bg-[#34C759]/10 px-2.5 py-1 rounded-full shrink-0">
+                        <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>Admin
+                    </span>
                 </div>
                 <div class="flex flex-wrap items-center gap-2.5">
                     <button type="button" onclick="exportCSV()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs font-semibold text-white bg-gradient-to-b from-[#34C759] to-[#28A745] shadow-sm hover:brightness-105 active:scale-[0.98] transition-all"><i data-lucide="download" class="w-4 h-4"></i>Export CSV</button>
@@ -365,8 +370,11 @@
             }
         }
         function switchTab(tabName) {
-            if (tabName === 'teachers' && !isAdminUnlocked) {
-                requestAdminAccess('Masukkan PIN Admin untuk mengelola & mendaftarkan data guru.', () => executeSwitchTab('teachers'));
+            if ((tabName === 'teachers' || tabName === 'recap') && !isAdminUnlocked) {
+                const desc = tabName === 'teachers'
+                    ? 'Masukkan PIN Admin untuk mengelola & mendaftarkan data guru.'
+                    : 'Masukkan PIN Admin untuk melihat rekap & bukti foto kehadiran.';
+                requestAdminAccess(desc, () => executeSwitchTab(tabName));
                 return;
             }
             executeSwitchTab(tabName);
@@ -604,7 +612,7 @@
             document.getElementById('stat-present').textContent = new Set(todayLogs.filter(l => l.type === 'Masuk').map(l => l.teacherId)).size;
             document.getElementById('stat-late').textContent = new Set(todayLogs.filter(l => l.type === 'Masuk' && l.isLate).map(l => l.teacherId)).size;
             const lc = document.getElementById('today-logs-list');
-            lc.innerHTML = todayLogs.length ? todayLogs.map(l => `<div class="flex items-center justify-between p-3 rounded-2xl bg-white/60 border border-white/80 shadow-sm gap-2"><div class="flex items-center gap-3 min-w-0">${l.photo ? `<img src="${escapeHtml(l.photo)}" alt="${escapeHtml(l.teacherName)}" class="w-10 h-10 rounded-full object-cover border border-white shadow-sm shrink-0">` : `<div class="w-10 h-10 rounded-full ${escapeHtml(l.color || 'bg-indigo-100 text-indigo-600')} flex items-center justify-center text-xs font-bold shrink-0">${escapeHtml(l.initials || 'GR')}</div>`}<div class="min-w-0"><div class="text-xs font-bold text-[#1C1C1E] truncate">${escapeHtml(l.teacherName)}</div><div class="text-[11px] text-[#636366] flex items-center gap-1.5"><span class="font-semibold ${l.type === 'Masuk' ? 'text-[#34C759]' : 'text-[#FF3B30]'}">Absen ${escapeHtml(l.type)}</span><span>•</span><span>${escapeHtml(l.time)}</span></div></div></div><span class="px-2.5 py-1 rounded-full text-[10px] font-bold shrink-0 ${l.isLate ? 'bg-amber-100 text-amber-700' : 'bg-emerald-100 text-emerald-700'}">${l.isLate ? 'Terlambat' : 'Tepat Waktu'}</span></div>`).join('') : '<div class="text-center py-6 text-xs text-[#8E8E93]">Belum ada aktivitas absensi hari ini.</div>';
+            lc.innerHTML = todayLogs.length ? todayLogs.map(l => `<div class="flex items-center justify-between p-3 rounded-2xl bg-white/60 border border-white/80 shadow-sm gap-2"><div class="flex items-center gap-3 min-w-0"><div class="w-10 h-10 rounded-full ${escapeHtml(l.color || 'bg-indigo-100 text-indigo-600')} flex items-center justify-center text-xs font-bold shrink-0">${escapeHtml(l.initials || 'GR')}</div><div class="min-w-0"><div class="text-xs font-bold text-[#1C1C1E] truncate">${escapeHtml(l.teacherName)}</div><div class="text-[11px] text-[#636366] flex items-center gap-1.5"><span class="font-semibold ${l.type === 'Masuk' ? 'text-[#34C759]' : 'text-[#FF3B30]'}">Absen ${escapeHtml(l.type)}</span><span>•</span><span>${escapeHtml(l.time)}</span></div></div></div><span class="px-2.5 py-1 rounded-full text-[10px] font-bold shrink-0 ${l.isLate ? 'bg-amber-100 text-amber-700' : 'bg-emerald-100 text-emerald-700'}">${l.isLate ? 'Terlambat' : 'Tepat Waktu'}</span></div>`).join('') : '<div class="text-center py-6 text-xs text-[#8E8E93]">Belum ada aktivitas absensi hari ini.</div>';
         }
         function renderRecapTable() {
             const tb = document.getElementById('recap-table-body');
@@ -626,7 +634,11 @@
             logs.unshift(newLog); saveData(); updateStatsAndLogs();
             if (isServerConfigured()) {
                 setDbStatus('saving', 'Menyimpan...');
-                try { await fetch(APPS_SCRIPT_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'recordAttendance', ...newLog }) }); setDbStatus('connected', 'Terhubung ke Server'); }
+                try {
+                    const res = await fetch(APPS_SCRIPT_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'recordAttendance', ...newLog }) });
+                    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                    setDbStatus('connected', 'Terhubung ke Server');
+                }
                 catch (_) { setDbStatus('error', 'Gagal Menyimpan'); showToast('Absen tersimpan lokal, namun gagal mengirim ke server.', true); return; }
             }
             showToast(`Berhasil! ${t.name} tercatat Absen ${type} (${newLog.time}).`);
@@ -642,7 +654,11 @@
             teachers.push(newT); saveData(); renderTeacherSelect(); renderTeacherTable(); updateStatsAndLogs();
             if (isServerConfigured()) {
                 setDbStatus('saving', 'Menyimpan...');
-                try { await fetch(APPS_SCRIPT_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'addTeacher', ...newT }) }); setDbStatus('connected', 'Terhubung ke Server'); }
+                try {
+                    const res = await fetch(APPS_SCRIPT_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'addTeacher', ...newT }) });
+                    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                    setDbStatus('connected', 'Terhubung ke Server');
+                }
                 catch (_) { setDbStatus('error', 'Gagal Menyimpan'); showToast('Data tersimpan lokal, namun gagal sinkron ke server.', true); }
             }
             document.getElementById('register-form').reset(); capturedRegPhoto = null; document.getElementById('photo-preview-box').innerHTML = 'Foto';
@@ -662,7 +678,11 @@
             logs = []; saveData(); updateStatsAndLogs(); renderRecapTable(); closeResetModal();
             if (isServerConfigured()) {
                 setDbStatus('saving', 'Menghapus di Server...');
-                try { await fetch(APPS_SCRIPT_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'resetLogs' }) }); setDbStatus('connected', 'Terhubung ke Server'); }
+                try {
+                    const res = await fetch(APPS_SCRIPT_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'resetLogs' }) });
+                    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                    setDbStatus('connected', 'Terhubung ke Server');
+                }
                 catch (_) { setDbStatus('error', 'Gagal Sinkron Reset'); }
             }
             showToast('Riwayat absensi berhasil direset.');
